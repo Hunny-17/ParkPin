@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/u7_brand_green" />
+    <item
+        android:drawable="@drawable/u7_logo"
+        android:gravity="center"
+        android:width="144dp"
+        android:height="144dp" />
+</layer-list>

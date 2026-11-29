@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ParkPin.Starting" parent="Theme.ParkPin.Starting.Base">
+        <item name="android:windowBackground">@color/u7_brand_green</item>
+        <item name="android:windowSplashScreenBackground">@color/u7_brand_green</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/u7_splash_icon</item>
+        <item name="android:navigationBarColor">@color/u7_brand_green</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,20 @@
+{"case": "V06/empty", "status": "PASS", "details": "Home empty after cold start in isolated package", "images": ["android-api37/home-empty.png"]}
+{"case": "V12/empty", "status": "PASS", "details": "History displays U3 empty artwork", "images": ["android-api37/history-empty.png"]}
+{"case": "V09/form", "status": "PASS", "details": "Save form with optional GPS and photo groups", "images": ["android-api37/save-form.png"]}
+{"case": "V09/validation", "status": "PASS", "details": "Blank required name is rejected", "images": ["android-api37/save-validation.png"]}
+{"case": "first", "status": "FAIL", "details": "Missing rid='input_place_name' label=None desc=None, visible: ['Không bao giờ quên chỗ đỗ xe nữa.', 'Ghim chỗ đỗ, ghi chú khu vực và trở lại dễ dàng.', 'VỊ TRÍ MINH HỌA', 'Không phải bản đồ thực', 'Vị trí đỗ hiện tại', 'LƯU TRÊN MÁY', 'Chưa có vị trí đang đỗ', 'Lưu vị trí để bắt đầu phiên mới.', 'Dữ liệu chỉ lưu trên thiết bị', 'Chưa có GPS', 'LƯU VỊ TRÍ ĐỖ XE', 'Thao tác nhanh', 'Tìm xe', 'Mở chỉ đường', 'Lịch sử', 'Các lần đã đỗ', 'Mẹo nhỏ: Ở tầng hầm, hãy ghi lại tầng, khu và cột đỗ xe vì GPS có thể yếu.', 'Trang chủ', 'Lưu xe', 'Lịch sử']", "images": []}
+{"case": "V06/empty", "status": "PASS", "details": "Home empty after cold start in isolated package", "images": ["android-api37/home-empty.png"]}
+{"case": "V12/empty", "status": "PASS", "details": "History displays U3 empty artwork", "images": ["android-api37/history-empty.png"]}
+{"case": "V09/form", "status": "PASS", "details": "Save form with optional GPS and photo groups", "images": ["android-api37/save-form.png"]}
+{"case": "V09/validation", "status": "PASS", "details": "Blank required name is rejected", "images": ["android-api37/save-validation.png"]}
+{"case": "V04/V06/manual", "status": "PASS", "details": "Save returns to Home and A is the active QA spot", "images": ["android-api37/save-ime-a.png", "android-api37/home-active.png"]}
+{"case": "V08/timer", "status": "PASS", "details": "Time and Đã lấy xe are visible for an open session", "images": ["android-api37/home-session.png"]}
+{"case": "first", "status": "FAIL", "details": "", "images": []}
+{"case": "V17/save-switch", "status": "PASS", "details": "Cancel kept Save draft. Retry and confirm started B", "images": ["android-api37/switch-cancel.png"]}
+{"case": "V13/measure-1.0", "status": "OBSERVED", "details": "{\"px\": [69, 1118, 763, 1244], \"widthDp\": 264.3809523809524, \"heightDp\": 48.0, \"separateRowInDump\": false, \"image\": \"android-api37/pp-vis-01-320dp-font-1.0.png\"}", "images": ["android-api37/pp-vis-01-320dp-font-1.0.png"]}
+{"case": "V13/measure-1.5", "status": "OBSERVED", "details": "{\"px\": [69, 1315, 763, 1445], \"widthDp\": 264.3809523809524, \"heightDp\": 49.523809523809526, \"separateRowInDump\": true, \"image\": \"android-api37/pp-vis-01-320dp-font-1.5.png\"}", "images": ["android-api37/pp-vis-01-320dp-font-1.5.png"]}
+{"case": "V17/long-cancel", "status": "PASS", "details": "Switch dialog at 320 dp / font 1.5 has the correct long target and cancels", "images": ["android-api37/switch-narrow-long.png"]}
+{"case": "V18/activated", "status": "PASS", "details": "Activation confirmation issued and post-callback display captured", "images": ["android-api37/snackbar-activated.png"]}
+{"case": "V17/end", "status": "PASS", "details": "Cancel kept the open session. Confirm ended A and Home displayed its success notice", "images": ["android-api37/dialog-end.png", "android-api37/home-ended.png"]}
+{"case": "V16/delete", "status": "PASS", "details": "Cancel preserved the named row. Confirm removed that row and History count is 1", "images": ["android-api37/dialog-delete.png", "android-api37/snackbar-deleted.png"]}
+{"case": "V18/deleted", "status": "PASS", "details": "Delete feedback captured after success", "images": ["android-api37/snackbar-deleted.png"]}

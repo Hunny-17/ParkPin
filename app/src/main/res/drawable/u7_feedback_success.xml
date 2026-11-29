@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="@dimen/u7_card_shadow_x" android:top="@dimen/u7_card_shadow_y">
+        <shape>
+            <solid android:color="@color/u7_navy" />
+            <corners android:radius="13dp" />
+        </shape>
+    </item>
+    <item android:right="@dimen/u7_card_shadow_x" android:bottom="@dimen/u7_card_shadow_y">
+        <shape>
+            <solid android:color="@color/u7_brand_green" />
+            <stroke android:width="@dimen/u7_outline" android:color="@color/u7_navy" />
+            <corners android:radius="13dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.ParkPin.U7.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/u7_white</item>
+        <item name="cardCornerRadius">@dimen/u7_card_corner</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/u7_navy</item>
+        <item name="strokeWidth">@dimen/u7_card_outline</item>
+    </style>
+
+    <!-- Apply to a native container. MaterialCardView manages its own background. -->
+    <style name="Widget.ParkPin.U7.LayeredCard" parent="android:Widget">
+        <item name="android:background">@drawable/u7_card_layered</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Button" parent="Widget.Material3.Button">
+        <!-- Preserve the stateful layered background when MaterialButton loads its tints. -->
+        <item name="backgroundTint">@null</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:foreground">@drawable/u7_button_focus</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minWidth">@dimen/u7_touch_min</item>
+        <item name="android:minHeight">@dimen/u7_touch_min</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.ParkPin.U7.Button</item>
+        <item name="android:textColor">@color/u7_navy</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="iconTint">@color/u7_navy</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Button.Primary" parent="Widget.ParkPin.U7.Button">
+        <item name="android:background">@drawable/u7_button_primary</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Button.Secondary" parent="Widget.ParkPin.U7.Button">
+        <item name="android:background">@drawable/u7_button_secondary</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Button.Danger" parent="Widget.ParkPin.U7.Button">
+        <item name="android:background">@drawable/u7_button_danger</item>
+        <item name="android:textColor">@color/u7_danger_button_text</item>
+        <item name="iconTint">@color/u7_danger_button_text</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Button.Disabled" parent="Widget.ParkPin.U7.Button.Primary">
+        <item name="android:enabled">false</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/u7_white</item>
+        <item name="boxStrokeColor">@color/u7_input_outline</item>
+        <item name="boxStrokeErrorColor">@color/u7_input_invalid</item>
+        <item name="boxStrokeWidth">@dimen/u7_outline</item>
+        <item name="boxStrokeWidthFocused">@dimen/u7_input_focus_outline</item>
+        <item name="boxCornerRadiusTopStart">@dimen/u7_control_corner</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/u7_control_corner</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/u7_control_corner</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/u7_control_corner</item>
+        <item name="android:textColorHint">@color/u7_input_placeholder</item>
+        <item name="hintTextColor">@color/u7_navy</item>
+        <item name="errorTextColor">@color/u7_input_error_text</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:minHeight">@dimen/u7_touch_min</item>
+        <item name="android:textAppearance">@style/TextAppearance.ParkPin.U7.Body</item>
+        <item name="android:textColor">@color/u7_navy</item>
+        <item name="android:textColorHint">@color/u7_input_placeholder</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Badge" parent="android:Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.ParkPin.U7.Label</item>
+        <item name="android:textColor">@color/u7_navy</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Badge.Success" parent="Widget.ParkPin.U7.Badge">
+        <item name="android:background">@drawable/u7_badge_success</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Badge.Empty" parent="Widget.ParkPin.U7.Badge">
+        <item name="android:background">@drawable/u7_badge_empty</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Badge.Loading" parent="Widget.ParkPin.U7.Badge">
+        <item name="android:background">@drawable/u7_badge_loading</item>
+        <item name="android:textColor">@color/u7_white</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Badge.Error" parent="Widget.ParkPin.U7.Badge">
+        <item name="android:background">@drawable/u7_badge_error</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.IconContainer" parent="android:Widget">
+        <item name="android:background">@drawable/u7_icon_container</item>
+        <item name="android:minWidth">36dp</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:padding">6dp</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Progress" parent="android:Widget.Material.ProgressBar">
+        <item name="android:indeterminate">true</item>
+        <item name="android:indeterminateTint">@color/u7_urban_blue</item>
+    </style>
+</resources>

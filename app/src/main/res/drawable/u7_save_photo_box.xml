@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:drawable="@drawable/u7_save_status" />
+    <item>
+        <shape>
+            <solid android:color="@color/u7_white" />
+            <stroke android:width="@dimen/u7_outline"
+                android:color="@color/u7_navy"
+                android:dashWidth="6dp"
+                android:dashGap="4dp" />
+            <corners android:radius="@dimen/u7_control_corner" />
+        </shape>
+    </item>
+</selector>

@@ -1,5 +1,6 @@
 package com.tranquochuy.parkpin;
 
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import androidx.activity.OnBackPressedCallback;
@@ -9,6 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.tranquochuy.parkpin.ui.HomeFragment;
@@ -22,27 +24,21 @@ public class MainActivity extends AppCompatActivity {
     private Class<? extends Fragment> requestedFragmentType;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
+        // The starting theme belongs to the system window, not the Activity content.
+        setTheme(R.style.Theme_ParkPin);
         super.onCreate(savedInstanceState);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(true);
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightNavigationBars(true);
+        WindowInsetsControllerCompat systemBars = WindowCompat.getInsetsController(
+                getWindow(), getWindow().getDecorView());
+        systemBars.setAppearanceLightStatusBars(true);
+        systemBars.setAppearanceLightNavigationBars(false);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            getWindow().setNavigationBarContrastEnforced(false);
+        }
         setContentView(R.layout.activity_main);
-
-        View root = findViewById(R.id.root_container);
-        int l = root.getPaddingLeft(), t = root.getPaddingTop();
-        int r = root.getPaddingRight(), b = root.getPaddingBottom();
-        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
-            Insets safe = insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            view.setPadding(l + safe.left, t + safe.top, r + safe.right, b + safe.bottom);
-            // The root owns these insets; do not let BottomNavigationView apply them again.
-            return WindowInsetsCompat.CONSUMED;
-        });
-        ViewCompat.requestApplyInsets(root);
-
         bottomNav = findViewById(R.id.bottom_nav);
+        applyContentInsets();
+
         bottomNav.setOnItemSelectedListener(item -> showTab(item.getItemId()));
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
@@ -64,6 +60,32 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    private void applyContentInsets() {
+        View root = findViewById(R.id.root_container);
+        View content = findViewById(R.id.fragment_container);
+        int navLeft = bottomNav.getPaddingLeft();
+        int navTop = bottomNav.getPaddingTop();
+        int navRight = bottomNav.getPaddingRight();
+        int navBottom = bottomNav.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            Insets safe = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets navigation = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
+            int keyboardBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+            boolean keyboardOverlaps = keyboardBottom > safe.bottom;
+
+            // Side navigation in landscape draws on the navy root.
+            view.setPadding(navigation.left, 0, navigation.right, keyboardOverlaps ? keyboardBottom : 0);
+            int left = safe.left - navigation.left;
+            int right = safe.right - navigation.right;
+            content.setPadding(left, safe.top, right, 0);
+            bottomNav.setPadding(navLeft + left, navTop, navRight + right,
+                    navBottom + (keyboardOverlaps ? 0 : safe.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(root);
     }
 
     public void navigateTo(@IdRes int itemId) {

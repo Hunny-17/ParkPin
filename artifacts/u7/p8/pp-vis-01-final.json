@@ -1,0 +1,64 @@
+{
+  "1.0": {
+    "viewportDp": 320,
+    "displayPx": [
+      840,
+      1866
+    ],
+    "densityDpi": 420,
+    "activate": [
+      69,
+      1118,
+      763,
+      1244
+    ],
+    "edit": [
+      69,
+      1270,
+      404,
+      1396
+    ],
+    "delete": [
+      428,
+      1270,
+      763,
+      1396
+    ],
+    "activateWidthDp": 264.38,
+    "activateHeightDp": 48.0,
+    "image": "android-api37/pp-vis-01-final-font-1.0.png",
+    "label": "ĐẶT HIỆN TẠI",
+    "separateRow": true
+  },
+  "1.5": {
+    "viewportDp": 320,
+    "displayPx": [
+      840,
+      1866
+    ],
+    "densityDpi": 420,
+    "activate": [
+      69,
+      1074,
+      763,
+      1204
+    ],
+    "edit": [
+      69,
+      1230,
+      404,
+      1360
+    ],
+    "delete": [
+      428,
+      1230,
+      763,
+      1360
+    ],
+    "activateWidthDp": 264.38,
+    "activateHeightDp": 49.52,
+    "image": "android-api37/pp-vis-01-final-font-1.5.png",
+    "label": "ĐẶT HIỆN TẠI",
+    "separateRow": true
+  }
+}

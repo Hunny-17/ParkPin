@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="@dimen/u7_card_shadow_x"
+    android:insetTop="@dimen/u7_card_shadow_y">
+    <shape>
+        <solid android:color="@color/u7_navy" />
+        <corners android:radius="@dimen/u7_card_corner" />
+    </shape>
+</inset>

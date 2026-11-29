@@ -1,0 +1,1 @@
+No ParkPin QA process entries in the emulator crash buffer after P8 smoke.

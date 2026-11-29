@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="u7_bottom_nav_touch_min">56dp</dimen>
+
+    <style name="Widget.ParkPin.U7.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/u7_navy</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="elevation">0dp</item>
+        <item name="android:minHeight">@dimen/u7_bottom_nav_touch_min</item>
+        <item name="android:paddingStart">5dp</item>
+        <item name="android:paddingEnd">5dp</item>
+        <item name="android:paddingTop">11dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="itemActiveIndicatorStyle">@null</item>
+        <item name="itemBackground">@drawable/u7_bottom_nav_item</item>
+        <item name="itemRippleColor">@null</item>
+        <item name="itemHorizontalTranslationEnabled">false</item>
+        <item name="itemIconGravity">top</item>
+        <item name="itemGravity">center</item>
+        <item name="itemIconSize">24dp</item>
+        <item name="itemPaddingTop">8dp</item>
+        <item name="itemPaddingBottom">8dp</item>
+        <item name="activeIndicatorLabelPadding">4dp</item>
+        <item name="itemIconTint">@color/selector_bottom_nav</item>
+        <item name="itemTextColor">@color/selector_bottom_nav</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.ParkPin.U7.Label</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.ParkPin.U7.Label</item>
+        <item name="itemTextAppearanceActiveBoldEnabled">true</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="labelFontScalingEnabled">true</item>
+        <item name="labelMaxLines">2</item>
+        <item name="measureBottomPaddingFromLabelBaseline">false</item>
+    </style>
+
+    <style name="ThemeOverlay.ParkPin.U7.BottomNavigation" parent="">
+        <item name="motionDurationMedium4">120</item>
+    </style>
+</resources>

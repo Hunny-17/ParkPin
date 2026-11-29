@@ -2,7 +2,7 @@ package com.tranquochuy.parkpin.ui;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
-import android.location.Location;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -22,8 +22,11 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.annotation.ColorRes;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import com.tranquochuy.parkpin.data.ActiveParking;
 import androidx.fragment.app.Fragment;
@@ -63,8 +66,9 @@ public class SaveParkingFragment extends Fragment {
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
                 if (!isAdded() || getView() == null) return;
                 if (hasLocationPermission()) requestCurrentLocation(getView());
-                else ((TextView) requireView().findViewById(R.id.gps_status)).setText(
-                        "Không được cấp quyền vị trí. Bạn vẫn có thể lưu thủ công.");
+                else showGpsStatus(requireView(),
+                        "Không được cấp quyền vị trí. Bạn vẫn có thể lưu thủ công.",
+                        R.color.u7_error_red, R.string.u7_save_gps_retry);
             });
 
     public SaveParkingFragment() { super(R.layout.screen_save_parking); }
@@ -94,30 +98,58 @@ public class SaveParkingFragment extends Fragment {
         photoDraft=new ViewModelProvider(this).get(PhotoDraftViewModel.class);
         loadingRecord=editId>0&&!photoDraft.initialized();
         if(editId<=0)photoDraft.initialize(null);
+        int saveLabel = editId > 0 ? R.string.u7_save_update : R.string.u7_save_title;
+        if (editId > 0) {
+            ((TextView) view.findViewById(R.id.save_screen_label)).setText(R.string.u7_save_edit_title);
+            ((TextView) view.findViewById(R.id.save_screen_heading)).setText(R.string.u7_save_edit_heading);
+            if (!loadingRecord) {
+                showSaveStatus(status, "Đang sửa vị trí đã lưu trên thiết bị", R.drawable.u7_badge_empty);
+            }
+        }
+        if (photoDraft.current().saving) {
+            showSaveStatus(status, "Đang lưu trên thiết bị...", R.drawable.u7_badge_loading);
+        }
         view.findViewById(R.id.btn_pick_photo).setOnClickListener(v -> {
             try {photoPicker.launch(new PickVisualMediaRequest.Builder()
                     .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());}
-            catch(RuntimeException e){Toast.makeText(requireContext().getApplicationContext(),"Không mở được trình chọn ảnh. Bạn vẫn có thể lưu thủ công.",Toast.LENGTH_LONG).show();}
+            catch (RuntimeException e) {
+                ParkingFeedback.toast(requireContext(), R.string.u7_feedback_picker, Toast.LENGTH_LONG);
+            }
         });
         view.findViewById(R.id.btn_remove_photo).setOnClickListener(v -> photoDraft.remove());
         photoDraft.state().observe(getViewLifecycleOwner(),draft->{
             if(draft.saved){
                 photoDraft.consumeSaved();
-                // Nougat's system Toast layout must not use the Activity's
-                // Material/AppCompat inflater (framework string-pool crash).
-                Toast.makeText(requireContext().getApplicationContext(),editId>0?"Đã cập nhật vị trí":"Đã lưu vị trí đỗ xe",Toast.LENGTH_SHORT).show();
+                ParkingFeedback.toast(requireContext(),
+                        editId > 0 ? R.string.u7_feedback_updated : R.string.u7_feedback_saved,
+                        Toast.LENGTH_SHORT);
                 ((MainActivity)requireActivity()).navigateTo(R.id.nav_home);return;
             }
-            PhotoViews.bind(view.findViewById(R.id.photo_preview),view.findViewById(R.id.photo_status),draft.path,"Ảnh chỗ đỗ xe đã chọn");
-            TextView photoError=view.findViewById(R.id.photo_error);
-            photoError.setVisibility(draft.busy||draft.error!=null?View.VISIBLE:View.GONE);
-            photoError.setText(draft.busy?"Đang chuẩn bị ảnh...":draft.error);
-            MaterialButton pick=view.findViewById(R.id.btn_pick_photo);
-            pick.setText(draft.path==null?"CHỌN ẢNH":"ĐỔI ẢNH");
-            pick.setEnabled(!draft.busy&&!draft.saving&&!loadingRecord);
-            view.findViewById(R.id.btn_remove_photo).setVisibility(draft.path==null?View.GONE:View.VISIBLE);
-            view.findViewById(R.id.btn_remove_photo).setEnabled(!draft.busy&&!draft.saving&&!loadingRecord);
-            save.setEnabled(!draft.busy&&!draft.saving&&!loadingRecord);
+            TextView photoStatus = view.findViewById(R.id.photo_status);
+            PhotoViews.bind(view.findViewById(R.id.photo_preview), photoStatus, draft.path,
+                    getString(R.string.u7_save_photo_description));
+            boolean showPhotoPlaceholder = draft.path == null && !draft.busy;
+            int placeholderVisibility = showPhotoPlaceholder ? View.VISIBLE : View.GONE;
+            view.findViewById(R.id.save_photo_box).setActivated(draft.path != null);
+            view.findViewById(R.id.save_photo_empty_icon).setVisibility(placeholderVisibility);
+            view.findViewById(R.id.save_photo_hint).setVisibility(placeholderVisibility);
+            view.findViewById(R.id.save_photo_pending).setVisibility(draft.busy ? View.VISIBLE : View.GONE);
+            if (draft.path == null) photoStatus.setVisibility(placeholderVisibility);
+
+            TextView photoError = view.findViewById(R.id.photo_error);
+            photoError.setVisibility(draft.error != null ? View.VISIBLE : View.GONE);
+            photoError.setText(draft.error);
+            MaterialButton pick = view.findViewById(R.id.btn_pick_photo);
+            int pickLabel = draft.path == null ? R.string.u7_save_photo_pick : R.string.u7_save_photo_replace;
+            pick.setText(draft.busy ? R.string.u7_save_photo_processing : pickLabel);
+            boolean canChangePhotoOrSave = !draft.busy && !draft.saving && !loadingRecord;
+            pick.setEnabled(canChangePhotoOrSave);
+            View remove = view.findViewById(R.id.btn_remove_photo);
+            remove.setVisibility(draft.path == null ? View.GONE : View.VISIBLE);
+            remove.setEnabled(canChangePhotoOrSave);
+            int actionLabel = loadingRecord ? R.string.u7_save_loading : saveLabel;
+            save.setText(draft.saving ? R.string.u7_save_saving : actionLabel);
+            save.setEnabled(canChangePhotoOrSave);
         });
         MaterialButton gpsButton = view.findViewById(R.id.btn_capture_gps);
         gpsButton.setOnClickListener(v -> {
@@ -149,15 +181,15 @@ public class SaveParkingFragment extends Fragment {
         });
 
         if (editId > 0) {
-            save.setText("CẬP NHẬT VỊ TRÍ");
             if (loadingRecord) {
+                save.setText(R.string.u7_save_loading);
                 save.setEnabled(false);
-                status.setText("Đang tải dữ liệu đã lưu...");
+                showSaveStatus(status, "Đang tải dữ liệu đã lưu...", R.drawable.u7_badge_loading);
                 repository.getById(editId, new ParkingRepository.Callback<ParkingSpot>() {
                     @Override public void onResult(ParkingSpot item) {
                         if (!isAdded() || getView() != view) return;
                         if (item == null) {
-                            status.setText("Vị trí không còn tồn tại.");
+                            showSaveStatus(status, "Vị trí không còn tồn tại.", R.drawable.u7_save_error);
                             return;
                         }
                         name.setText(item.placeName);
@@ -173,11 +205,14 @@ public class SaveParkingFragment extends Fragment {
                                     item.locationCapturedAt == null ? 0 : item.locationCapturedAt);
                             updateGpsLabel(view);
                         }
-                        status.setText("Đang sửa vị trí đã lưu trên thiết bị");
+                        showSaveStatus(status, "Đang sửa vị trí đã lưu trên thiết bị", R.drawable.u7_badge_empty);
                         save.setEnabled(!photoDraft.current().busy&&!photoDraft.current().saving);
                     }
                     @Override public void onError(@NonNull Exception error) {
-                        if (getView() == view) status.setText("Không tải được vị trí: " + error.getMessage());
+                        if (getView() == view) {
+                            showSaveStatus(status, "Không tải được vị trí: " + error.getMessage(),
+                                    R.drawable.u7_save_error);
+                        }
                     }
                 });
             }
@@ -194,13 +229,13 @@ public class SaveParkingFragment extends Fragment {
             if(photoDraft.current().busy||photoDraft.current().saving||loadingRecord)return;
             photoDraft.beginSave();
             save.setEnabled(false);
-            status.setText("Đang lưu trên thiết bị...");
+            showSaveStatus(status, "Đang lưu trên thiết bị...", R.drawable.u7_badge_loading);
             ParkingRepository.Callback<Boolean> updateCallback = new ParkingRepository.Callback<Boolean>() {
                 @Override public void onResult(Boolean updated) {
                     if (!Boolean.TRUE.equals(updated)) {
                         photoDraft.finishSave();
                         if(getView()!=view)return;
-                        status.setText("Vị trí không còn tồn tại.");
+                        showSaveStatus(status, "Vị trí không còn tồn tại.", R.drawable.u7_save_error);
                         save.setEnabled(true);
                         return;
                     }
@@ -209,7 +244,7 @@ public class SaveParkingFragment extends Fragment {
                 @Override public void onError(@NonNull Exception error) {
                     photoDraft.finishSave();
                     if (getView() != view) return;
-                    status.setText("Lưu thất bại: " + error.getMessage());
+                    showSaveStatus(status, "Lưu thất bại: " + error.getMessage(), R.drawable.u7_save_error);
                     save.setEnabled(true);
                 }
             };
@@ -225,7 +260,7 @@ public class SaveParkingFragment extends Fragment {
                 GpsFix fix = currentFix;
                 PhotoDraftViewModel draft = photoDraft;
                 String path = draft.current().path;
-                status.setText("Đang kiểm tra phiên đỗ...");
+                showSaveStatus(status, "Đang kiểm tra phiên đỗ...", R.drawable.u7_badge_loading);
                 controller.prepareSwitch(null, new ParkingLifecycleController.SwitchListener() {
                     @Override public void confirm(ActiveParking previous) {
                         if (getView() == view) {
@@ -235,7 +270,7 @@ public class SaveParkingFragment extends Fragment {
                         }
                     }
                     @Override public void write() {
-                        status.setText("Đang lưu trên thiết bị...");
+                        showSaveStatus(status, "Đang lưu trên thiết bị...", R.drawable.u7_badge_loading);
                         repository.saveActive(placeName, floorValue, zoneValue, columnValue,
                                 noteValue, fix, path, new ParkingRepository.Callback<Long>() {
                             @Override public void onResult(Long id) {
@@ -250,11 +285,13 @@ public class SaveParkingFragment extends Fragment {
                     }
                     @Override public void cancelled() {
                         draft.finishSave();
-                        if (getView() == view) status.setText("Dữ liệu chỉ lưu trên thiết bị · Không cần mạng");
+                        if (getView() == view) {
+                            showSaveStatus(status, getText(R.string.u7_save_privacy), 0);
+                        }
                     }
                     @Override public void failed(String message) {
                         draft.finishSave();
-                        if (getView() == view) status.setText(message);
+                        if (getView() == view) showSaveStatus(status, message, R.drawable.u7_save_error);
                     }
                 });
             }
@@ -269,11 +306,11 @@ public class SaveParkingFragment extends Fragment {
     }
 
     private void requestCurrentLocation(View view) {
-        TextView gpsStatus = view.findViewById(R.id.gps_status);
         MaterialButton gpsButton = view.findViewById(R.id.btn_capture_gps);
         boolean fine = ContextCompat.checkSelfPermission(requireContext(),
                 Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-        gpsStatus.setText("Đang lấy vị trí thiết bị... Có thể tiếp tục nhập thủ công.");
+        showGpsStatus(view, "Đang lấy vị trí thiết bị... Có thể tiếp tục nhập thủ công.",
+                R.color.u7_urban_blue, R.string.u7_save_gps_wait);
         gpsButton.setEnabled(false);
         if (pendingRequest != null) pendingRequest.cancel();
         CancellationTokenSource source = new CancellationTokenSource();
@@ -291,7 +328,8 @@ public class SaveParkingFragment extends Fragment {
                         pendingRequest = null;
                         gpsButton.setEnabled(true);
                         if (location == null || !GpsFix.validCoordinates(location.getLatitude(), location.getLongitude())) {
-                            gpsStatus.setText("Chưa lấy được GPS. Bạn vẫn có thể lưu vị trí thủ công.");
+                            showGpsStatus(view, "Chưa lấy được GPS. Bạn vẫn có thể lưu vị trí thủ công.",
+                                    R.color.u7_error_red, R.string.u7_save_gps_retry);
                             return;
                         }
                         Float accuracy = location.hasAccuracy() ? location.getAccuracy() : null;
@@ -304,28 +342,48 @@ public class SaveParkingFragment extends Fragment {
                         if (!isAdded() || getView() != view || pendingRequest != source) return;
                         pendingRequest = null;
                         gpsButton.setEnabled(true);
-                        gpsStatus.setText("Không thể lấy GPS. Hãy kiểm tra định vị hoặc lưu thủ công.");
+                        showGpsStatus(view, "Không thể lấy GPS. Hãy kiểm tra định vị hoặc lưu thủ công.",
+                                R.color.u7_error_red, R.string.u7_save_gps_retry);
                     });
         } catch (RuntimeException error) {
             pendingRequest = null;
             gpsButton.setEnabled(true);
-            gpsStatus.setText("Không thể truy cập định vị. Vẫn có thể lưu thủ công.");
+            showGpsStatus(view, "Không thể truy cập định vị. Vẫn có thể lưu thủ công.",
+                    R.color.u7_error_red, R.string.u7_save_gps_retry);
         }
     }
 
     private void updateGpsLabel(View view) {
-        TextView status = view.findViewById(R.id.gps_status);
         if (currentFix == null) {
-            status.setText("Chưa lấy GPS · Có thể lưu vị trí thủ công");
+            showGpsStatus(view, getText(R.string.u7_save_gps_empty),
+                    R.color.u7_urban_orange, R.string.u7_save_gps_capture);
         } else {
             String approx = ContextCompat.checkSelfPermission(requireContext(),
                     Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
                     ? "GPS" : "Vị trí gần đúng";
-            status.setText(String.format(Locale.US, "%s: %.6f, %.6f%s",
+            String message = String.format(Locale.US, "%s: %.6f, %.6f%s",
                     approx, currentFix.latitude, currentFix.longitude,
                     currentFix.accuracyMeters == null ? "" :
-                            String.format(Locale.US, " (±%.0f m)", currentFix.accuracyMeters)));
+                            String.format(Locale.US, " (±%.0f m)", currentFix.accuracyMeters));
+            showGpsStatus(view, message, R.color.u7_brand_green, R.string.u7_save_gps_again);
         }
+    }
+
+    private void showGpsStatus(View view, CharSequence message, @ColorRes int dotColor,
+                               @StringRes int actionLabel) {
+        ((TextView) view.findViewById(R.id.gps_status)).setText(message);
+        ((MaterialButton) view.findViewById(R.id.btn_capture_gps)).setText(actionLabel);
+        GradientDrawable dot = (GradientDrawable)
+                view.findViewById(R.id.save_gps_dot).getBackground().mutate();
+        dot.setColor(ContextCompat.getColor(view.getContext(), dotColor));
+    }
+
+    private void showSaveStatus(TextView status, CharSequence message, @DrawableRes int background) {
+        status.setText(message);
+        status.setBackgroundResource(background);
+        int color = background == R.drawable.u7_badge_loading ? R.color.u7_white
+                : background == R.drawable.u7_save_error ? R.color.u7_input_error_text : R.color.u7_navy;
+        status.setTextColor(ContextCompat.getColor(status.getContext(), color));
     }
 
     @Override public void onSaveInstanceState(@NonNull Bundle state) {

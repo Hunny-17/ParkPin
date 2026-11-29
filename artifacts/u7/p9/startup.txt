@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.tranquochuy.parkpin.u7p7qa/com.tranquochuy.parkpin.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tranquochuy.parkpin.u7p7qa/com.tranquochuy.parkpin.MainActivity
+TotalTime: 2862
+WaitTime: 2872
+Complete

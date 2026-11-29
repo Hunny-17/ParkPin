@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.ParkPin.U7.Home.PanelShadow" parent="android:Widget">
+        <item name="android:background">@drawable/u7_home_panel_shadow</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingEnd">@dimen/u7_card_shadow_x</item>
+        <item name="android:paddingBottom">@dimen/u7_card_shadow_y</item>
+    </style>
+
+    <string name="u7_home_brand_tagline">ĐỖ XE. GHIM LẠI. AN TÂM ĐI.</string>
+    <string name="u7_home_greeting">XIN CHÀO! 👋</string>
+    <string name="u7_home_headline">Không bao giờ quên chỗ đỗ xe nữa.</string>
+    <string name="u7_home_hero_message">Ghim chỗ đỗ, ghi chú khu vực và trở lại dễ dàng.</string>
+    <string name="u7_home_map_label">VỊ TRÍ MINH HỌA</string>
+    <string name="u7_home_map_note">Không phải bản đồ thực</string>
+    <string name="u7_home_current">Vị trí đỗ hiện tại</string>
+    <string name="u7_home_on_device">LƯU TRÊN MÁY</string>
+    <string name="u7_home_reading">Đang tải dữ liệu…</string>
+    <string name="u7_home_reading_details">Đang đọc vị trí đỗ trên máy.</string>
+    <string name="u7_home_reading_gps">Đang kiểm tra GPS…</string>
+    <string name="u7_home_read_error">Không tải được dữ liệu</string>
+    <string name="u7_home_read_error_details">Không thể đọc vị trí đỗ trên máy.</string>
+    <string name="u7_home_gps_unknown">Chưa xác định GPS</string>
+    <string name="u7_home_empty">Chưa có vị trí đang đỗ</string>
+    <string name="u7_home_empty_details">Lưu vị trí để bắt đầu phiên mới.</string>
+    <string name="u7_home_local_data">Dữ liệu chỉ lưu trên thiết bị</string>
+    <string name="u7_home_gps_none">Chưa có GPS</string>
+    <string name="u7_home_gps_manual">Chưa lưu GPS · Có thể chỉnh sửa</string>
+    <string name="u7_home_gps_saved">Có GPS · Chạm Tìm xe để mở bản đồ</string>
+    <string name="u7_home_spot_details">Tầng %1$s · Khu %2$s · Cột %3$s</string>
+    <string name="u7_home_session_active">ĐANG ĐỖ</string>
+    <string name="u7_home_session_duration_label">THỜI GIAN ĐÃ ĐỖ</string>
+    <string name="u7_home_session_units">GIỜ : PHÚT : GIÂY</string>
+    <string name="u7_home_session_duration_unknown">Chưa rõ thời lượng</string>
+    <string name="u7_home_spot_legacy">Phiên cũ · Chưa rõ thời điểm bắt đầu</string>
+    <string name="u7_home_session_legacy">Dữ liệu cũ · Không suy đoán thời gian</string>
+    <string name="u7_home_session_started_at">Bắt đầu %1$s</string>
+    <string name="u7_home_session_end">ĐÃ LẤY XE</string>
+    <string name="u7_home_session_ending">ĐANG KẾT THÚC…</string>
+    <string name="u7_home_session_end_hint">Kết thúc phiên, vẫn giữ vị trí trong lịch sử.</string>
+    <string name="u7_home_session_ending_hint">Đang lưu kết quả phiên đỗ.</string>
+    <string name="u7_home_retry">Thử lại</string>
+    <string name="u7_home_photo">Ảnh chỗ đỗ xe hiện tại</string>
+    <string name="u7_home_save">LƯU VỊ TRÍ ĐỖ XE</string>
+    <string name="u7_home_quick_actions">Thao tác nhanh</string>
+    <string name="u7_home_directions_caption">Mở chỉ đường</string>
+    <string name="u7_home_history_caption">Các lần đã đỗ</string>
+    <string name="u7_home_tip">Mẹo nhỏ: Ở tầng hầm, hãy ghi lại tầng, khu và cột đỗ xe vì GPS có thể yếu.</string>
+</resources>

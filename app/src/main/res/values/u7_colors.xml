@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="u7_brand_green">#42D65B</color>
+    <color name="u7_navy">#142438</color>
+    <color name="u7_white">#FFFFFF</color>
+    <color name="u7_traffic_yellow">#F4C430</color>
+    <color name="u7_urban_blue">#2563EB</color>
+    <color name="u7_royal_purple">#7048C6</color>
+    <color name="u7_urban_orange">#E87524</color>
+    <color name="u7_error_red">#C92A2A</color>
+    <color name="u7_disabled_steel">#B1B8C0</color>
+
+    <!-- U2 form placeholder, invalid outline and supporting error text. -->
+    <color name="u7_input_placeholder">#465369</color>
+    <color name="u7_input_invalid">#991B1B</color>
+    <color name="u7_input_error_text">#7A1111</color>
+</resources>

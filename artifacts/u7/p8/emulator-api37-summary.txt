@@ -1,0 +1,5 @@
+INFO         | Android emulator version 37.2.12.0 (build_id 16428233) (CL:N/A)
+INFO         | Found systemPath <local-appdata>\Android\Sdk\system-images\android-37.2\google_apis_playstore_ps16k\x86_64\
+INFO         |   androidboot.qemu.avd_name=Medium_Phone
+Windows Hypervisor Platform accelerator is operational
+boot_completed=1

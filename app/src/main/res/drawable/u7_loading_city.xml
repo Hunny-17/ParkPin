@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- U0 V1.3 city SVG. The dashed road stripe uses explicit path segments. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="390dp" android:height="244dp"
+    android:viewportWidth="390" android:viewportHeight="244">
+    <path
+        android:fillColor="@color/u7_loading_city_deep_green"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M0 142V89h27V65h35v77M58 142V45h43v97M100 142V83h35V67h30v75M244 142V60h38v82M280 142V29h47v113M325 142V75h39v67M363 142V95h27v47" />
+    <path
+        android:fillColor="@color/u7_traffic_yellow"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M72 60h15v12H72zM72 82h15v12H72zM295 45h16v12h-16zM295 67h16v12h-16z" />
+    <path
+        android:fillColor="@color/u7_navy"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M-5 153H395V242H-5Z" />
+    <path
+        android:fillColor="@color/u7_loading_city_sand"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M5 153h380l-39 73H44Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:pathData="M125 153l-14 73M265 153l14 73" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_traffic_yellow"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:pathData="M40,235h18 M70,235h18 M100,235h18 M130,235h18 M160,235h18 M190,235h18 M220,235h18 M250,235h18 M280,235h18 M310,235h18 M340,235h10" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="7"
+        android:strokeLineJoin="round"
+        android:pathData="M63 150V72" />
+    <path
+        android:fillColor="@color/u7_urban_blue"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M45,48 H81 A6,6 0 0,1 87,54 V88 A6,6 0 0,1 81,94 H45 A6,6 0 0,1 39,88 V54 A6,6 0 0,1 45,48 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_white"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M53 82V60h12q9 0 9 7t-9 7H53" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="6"
+        android:strokeLineJoin="round"
+        android:pathData="M327 152V101" />
+    <path
+        android:fillColor="@color/u7_urban_orange"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M313 101h28l-14-28Z" />
+    <path
+        android:fillColor="@color/u7_traffic_yellow"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M148 175l9-30q3-10 14-10h48q11 0 14 10l9 30v25h-94Z" />
+    <path
+        android:fillColor="@color/u7_urban_blue"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M162 168l8-24h50l8 24Z" />
+    <path
+        android:fillColor="@color/u7_traffic_yellow"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M149,170 H241 A12,12 0 0,1 253,182 V197 A12,12 0 0,1 241,209 H149 A12,12 0 0,1 137,197 V182 A12,12 0 0,1 149,170 Z" />
+    <path
+        android:fillColor="@color/u7_navy"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M150,203 H161 A4,4 0 0,1 165,207 V215 A4,4 0 0,1 161,219 H150 A4,4 0 0,1 146,215 V207 A4,4 0 0,1 150,203 Z" />
+    <path
+        android:fillColor="@color/u7_navy"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M229,203 H240 A4,4 0 0,1 244,207 V215 A4,4 0 0,1 240,219 H229 A4,4 0 0,1 225,215 V207 A4,4 0 0,1 229,203 Z" />
+    <path
+        android:fillColor="@color/u7_urban_orange"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M152,181 H165 A4,4 0 0,1 169,185 V187 A4,4 0 0,1 165,191 H152 A4,4 0 0,1 148,187 V185 A4,4 0 0,1 152,181 Z" />
+    <path
+        android:fillColor="@color/u7_urban_orange"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M225,181 H238 A4,4 0 0,1 242,185 V187 A4,4 0 0,1 238,191 H225 A4,4 0 0,1 221,187 V185 A4,4 0 0,1 225,181 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M181 193h28" />
+    <path
+        android:fillColor="@color/u7_urban_orange"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M195 122s-28-22-28-40a28 28 0 1 1 56 0c0 18-28 40-28 40Z" />
+    <path
+        android:fillColor="@color/u7_traffic_yellow"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M185,81 A10,10 0 1,0 205,81 A10,10 0 1,0 185,81 Z" />
+</vector>

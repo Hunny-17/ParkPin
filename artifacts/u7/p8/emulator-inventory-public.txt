@@ -1,0 +1,9 @@
+True <user-profile>\.android\avd
+  Medium_Phone_2.avd
+  Medium_Phone.ini
+False <offline-profile>/.android/avd
+False <online-profile>/.android/avd
+False <local-appdata>\Android\Sdk\system-images\android-24
+False <workspace>\.qa-tools\release-qa\avd\ParkPin_Release_API24.avd
+False <workspace>\.qa-tools\g5-p2\avd\ParkPin_G5P2_API24.avd
+False <workspace>\.qa-tools\g5-p5\avd\ParkPin_G5P5_API24.avd

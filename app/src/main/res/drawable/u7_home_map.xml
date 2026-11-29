@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- U1 V1.2 illustration SVG. The dashed road stripe uses explicit path segments. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="142dp"
+    android:viewportWidth="320" android:viewportHeight="142">
+    <path
+        android:fillColor="@color/u7_traffic_yellow"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M0 0h320v142H0Z" />
+    <path
+        android:fillColor="@color/u7_loading_city_sand"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M0 73h320v69H0Z" />
+    <path
+        android:fillColor="@color/u7_navy"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M0 107h320v35H0Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_traffic_yellow"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M0,125h16 M28,125h16 M56,125h16 M84,125h16 M112,125h16 M140,125h16 M168,125h16 M196,125h16 M224,125h16 M252,125h16 M280,125h16 M308,125h12" />
+    <path
+        android:fillColor="@color/u7_loading_city_deep_green"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M4 72V38h30V24h32v48M67 72V18h43v54M111 72V37h33v35M201 72V20h38v52M240 72V33h39v39M281 72V9h35v63" />
+    <path
+        android:fillColor="@color/u7_traffic_yellow"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M79 29h9v10h-9zM94 29h9v10h-9zM79 46h9v10h-9zM94 46h9v10h-9zM213 30h13v10h-13zM213 46h13v10h-13zM291 22h15v9h-15zM291 39h15v9h-15z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M28 76l-12 31M110 76l-6 31M208 76l7 31M292 76l12 31" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:pathData="M48 76V40" />
+    <path
+        android:fillColor="@color/u7_urban_blue"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M38,22 H59 A4,4 0 0,1 63,26 V47 A4,4 0 0,1 59,51 H38 A4,4 0 0,1 34,47 V26 A4,4 0 0,1 38,22 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_white"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M43 43V29h7q6 0 6 5t-6 5h-7" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M263 95v-28" />
+    <path
+        android:fillColor="@color/u7_urban_orange"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M253 68h20l-10-20Z" />
+    <path
+        android:fillColor="@color/u7_urban_orange"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M135 88l8-19h34l8 19v14h-50Z" />
+    <path
+        android:fillColor="@color/u7_urban_blue"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="m145 70-6 14h42l-6-14Z" />
+    <path
+        android:fillColor="@color/u7_traffic_yellow"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M137,84 H183 A7,7 0 0,1 190,91 V101 A7,7 0 0,1 183,108 H137 A7,7 0 0,1 130,101 V91 A7,7 0 0,1 137,84 Z" />
+    <path
+        android:fillColor="@color/u7_navy"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M138,103 H145 A2,2 0 0,1 147,105 V111 A2,2 0 0,1 145,113 H138 A2,2 0 0,1 136,111 V105 A2,2 0 0,1 138,103 Z" />
+    <path
+        android:fillColor="@color/u7_navy"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M175,103 H182 A2,2 0 0,1 184,105 V111 A2,2 0 0,1 182,113 H175 A2,2 0 0,1 173,111 V105 A2,2 0 0,1 175,103 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_urban_orange"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M138 93h10m24 0h10" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M154 100h12" />
+    <path
+        android:fillColor="@color/u7_brand_green"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3.6"
+        android:strokeLineJoin="round"
+        android:pathData="M160 63s-20-17-20-31a20 20 0 1 1 40 0c0 14-20 31-20 31Z" />
+    <path
+        android:fillColor="@color/u7_navy"
+        android:strokeColor="@color/u7_navy"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M152.5,32 A7.5,7.5 0 1,0 167.5,32 A7.5,7.5 0 1,0 152.5,32 Z" />
+</vector>
