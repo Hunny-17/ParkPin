@@ -1,0 +1,792 @@
+{
+  "branch": "main",
+  "gitHead": "364ae23d90715e5bdbda387882d35b598b41c9ff",
+  "build": {
+    "unit": ":app:testDebugUnitTest",
+    "debugApk": ":app:assembleDebug",
+    "testApk": ":app:assembleDebugAndroidTest",
+    "instrumentation": ":app:connectedDebugAndroidTest",
+    "status": "PASS"
+  },
+  "apkSha256": {
+    "outputs\\apk\\debug\\app-debug.apk": "0fb7b037d67472818da8f5b6134734f298a9ade5fcab8e2b8243fa6bb70fa4df",
+    "outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk": "d484e15e79acb0520aefc96825229a587dccb066460236a827cf0bea94ac2856"
+  },
+  "unit": {
+    "counts": {
+      "PASS": 19,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "tests": {
+      "navigationUriUsesLocaleIndependentDecimalPoint": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.GpsFixTest"
+      },
+      "acceptsValidCoordinatesIncludingZero": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.GpsFixTest"
+      },
+      "assignsOptionalFixWithoutChangingManualData": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.GpsFixTest"
+      },
+      "legacyWithoutStartIsUnknownWhetherOpenOrClosed": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.ParkingDurationTest"
+      },
+      "openSessionUsesSuppliedNow": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.ParkingDurationTest"
+      },
+      "closedSessionUsesEndAndDistinguishesZeroFromUnknown": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.ParkingDurationTest"
+      },
+      "durationCanExceedTwentyFourHoursAndDoesNotOverflow": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.ParkingDurationTest"
+      },
+      "backwardsClockIsUnknownRatherThanNegativeOrZero": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.ParkingDurationTest"
+      },
+      "createNormalizesManualInput": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.data.ParkingSpotTest"
+      },
+      "endingWaitsForCommitAndRejectsRepeatedClicks": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "tickUsesWallClockIncludingLongAndUnknownDurations": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "obsoleteSwitchAndDestroyedViewDoNotWrite": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "delayedEndNeverRendersOnDisposedView": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "emptyAndLegacyDoNotScheduleTicks": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "staleEndDoesNotEndNewSession": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "delayedReadsNeverRenderOnStoppedOrDiscardedView": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "failedEndRereadsRoomAndKeepsTheSessionRetryable": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "pauseAndRecreateLeaveOnlyOneForegroundTick": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      },
+      "cancelledSwitchNeverWritesAndCanBeRetried": {
+        "status": "PASS",
+        "class": "com.tranquochuy.parkpin.ui.ParkingLifecycleControllerTest"
+      }
+    }
+  },
+  "instrumentation": {
+    "24": {
+      "counts": {
+        "PASS": 51,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "tests": {
+        "queuedTabChangesShowMostRecentlySelectedFragment": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.NavigationRapidSwitchTest"
+        },
+        "imagePickerContractResolvesOnApi24": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.Api24CompatibilityTest"
+        },
+        "findCarFeedbackDoesNotCrashOnApi24": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.Api24CompatibilityTest"
+        },
+        "mainActivityLaunchesOnApi24": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.Api24CompatibilityTest"
+        },
+        "persistsAfterDatabaseCloseAndReopen": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "savesOneActiveAndArchivesOlder": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "readUpdateAndDelete": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "migration1Through4PreservesExistingParkingRecords": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "reactivationIsAtomicAndIdempotent": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "gpsCoordinatesPersistAndManualUpdatePreservesThem": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "emptyDatabaseAndHistoryOrder": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "readsOpenSessionWithSameActiveSpot": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "repeatedEndDoesNotRewriteEndedSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "deletionCascadesSessionsAndMissingRequestsReturnSafely": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "legacyUnknownStartStaysUnknownAfterRepositoryEnd": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "editingSpotLeavesOriginalStartAndSessionId": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "reactivationAppendsAndHistoryReadsLatestCountAndAllSessions": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "oldIdFromDelayedCallbackCannotEndNewSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "concurrentSwitchesNeverReturnMixedActiveOrHistorySnapshots": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "validEndUsesUserEndedAndKeepsPlaceAndPhoto": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "noActiveSessionReturnsNullAndEmptyHistory": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "endFailureRollsBackBothRowsAndReportsErrorOnMain": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "callbackFromMainCallerWaitsForWorkerAndIsDeliveredOnceOnMain": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "multipleActiveRowsBlockUpgradeWithoutChangingLegacyDatabase": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "migratesV3WithoutActiveAndDoesNotInventHistory": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "freshInstallCreatesEmptyV4": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "migratesV2ThroughV4": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "migratesV1ThroughV4": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "closingLegacySessionKeepsUnknownStart": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "migratesV3ActiveAndPreservesGpsMetadataAndPhotoBytes": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "corruptSourceFailsWithoutLeavingOwnedFiles": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "jpegExifOrientationIsAppliedBeforeSaving": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "photoDeletionCannotEscapePrivatePhotoDirectory": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "pruningOldDraftsNeverDeletesReferencedPhotos": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "importedPhotoIsBoundedAndSurvivesSourceDeletion": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "roomPhotoPersistsAndManualGpsUpdatesPreserveIt": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "oversizedSourceIsRejectedAndTemporaryFilesAreCleaned": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "clearingOffscreenPhotoReleasesBitmapAndRejectsLateDecode": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "migration2Through4RetainsGpsAndAddsNullablePhoto": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "savingAnotherSpotSwitchesAndClosesPreviousSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "clockRollbackDoesNotInventDurationOrChangeOpenState": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "closeAndReopenPreservesSessionAndSpot": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "editsOfMetadataGpsAndPhotoDoNotRewriteSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "reactivatingOldSpotAppendsSessionAndSwitches": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "insertFailureRollsBackNewSpotAndSwitch": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "endingRetainsSpotAndPhotoAndClearsActive": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "deletingSpotCascadesItsOpenAndClosedSessionsOnly": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "settingSameActiveIsIdempotent": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "endingTwiceDoesNotRewriteOrEndAnotherSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "saveCreatesFirstOpenSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "uniqueSlotRejectsAnotherOpenSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        }
+      }
+    },
+    "37": {
+      "counts": {
+        "PASS": 48,
+        "FAIL": 0,
+        "SKIP": 3
+      },
+      "tests": {
+        "queuedTabChangesShowMostRecentlySelectedFragment": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.NavigationRapidSwitchTest"
+        },
+        "imagePickerContractResolvesOnApi24": {
+          "status": "SKIP",
+          "class": "com.tranquochuy.parkpin.data.Api24CompatibilityTest"
+        },
+        "findCarFeedbackDoesNotCrashOnApi24": {
+          "status": "SKIP",
+          "class": "com.tranquochuy.parkpin.data.Api24CompatibilityTest"
+        },
+        "mainActivityLaunchesOnApi24": {
+          "status": "SKIP",
+          "class": "com.tranquochuy.parkpin.data.Api24CompatibilityTest"
+        },
+        "persistsAfterDatabaseCloseAndReopen": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "savesOneActiveAndArchivesOlder": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "readUpdateAndDelete": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "migration1Through4PreservesExistingParkingRecords": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "reactivationIsAtomicAndIdempotent": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "gpsCoordinatesPersistAndManualUpdatePreservesThem": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "emptyDatabaseAndHistoryOrder": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingDaoTest"
+        },
+        "readsOpenSessionWithSameActiveSpot": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "repeatedEndDoesNotRewriteEndedSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "deletionCascadesSessionsAndMissingRequestsReturnSafely": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "legacyUnknownStartStaysUnknownAfterRepositoryEnd": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "editingSpotLeavesOriginalStartAndSessionId": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "reactivationAppendsAndHistoryReadsLatestCountAndAllSessions": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "oldIdFromDelayedCallbackCannotEndNewSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "concurrentSwitchesNeverReturnMixedActiveOrHistorySnapshots": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "validEndUsesUserEndedAndKeepsPlaceAndPhoto": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "noActiveSessionReturnsNullAndEmptyHistory": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "endFailureRollsBackBothRowsAndReportsErrorOnMain": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "callbackFromMainCallerWaitsForWorkerAndIsDeliveredOnceOnMain": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingLifecycleRepositoryTest"
+        },
+        "multipleActiveRowsBlockUpgradeWithoutChangingLegacyDatabase": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "migratesV3WithoutActiveAndDoesNotInventHistory": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "freshInstallCreatesEmptyV4": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "migratesV2ThroughV4": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "migratesV1ThroughV4": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "closingLegacySessionKeepsUnknownStart": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "migratesV3ActiveAndPreservesGpsMetadataAndPhotoBytes": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingMigrationTest"
+        },
+        "corruptSourceFailsWithoutLeavingOwnedFiles": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "jpegExifOrientationIsAppliedBeforeSaving": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "photoDeletionCannotEscapePrivatePhotoDirectory": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "pruningOldDraftsNeverDeletesReferencedPhotos": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "importedPhotoIsBoundedAndSurvivesSourceDeletion": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "roomPhotoPersistsAndManualGpsUpdatesPreserveIt": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "oversizedSourceIsRejectedAndTemporaryFilesAreCleaned": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "clearingOffscreenPhotoReleasesBitmapAndRejectsLateDecode": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "migration2Through4RetainsGpsAndAddsNullablePhoto": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingPhotoTest"
+        },
+        "savingAnotherSpotSwitchesAndClosesPreviousSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "clockRollbackDoesNotInventDurationOrChangeOpenState": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "closeAndReopenPreservesSessionAndSpot": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "editsOfMetadataGpsAndPhotoDoNotRewriteSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "reactivatingOldSpotAppendsSessionAndSwitches": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "insertFailureRollsBackNewSpotAndSwitch": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "endingRetainsSpotAndPhotoAndClearsActive": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "deletingSpotCascadesItsOpenAndClosedSessionsOnly": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "settingSameActiveIsIdempotent": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "endingTwiceDoesNotRewriteOrEndAnotherSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "saveCreatesFirstOpenSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        },
+        "uniqueSlotRejectsAnotherOpenSession": {
+          "status": "PASS",
+          "class": "com.tranquochuy.parkpin.data.ParkingSessionDaoTest"
+        }
+      }
+    }
+  },
+  "uiExitCodes": {
+    "24": 0,
+    "37": 0
+  },
+  "cases": {
+    "01": {
+      "title": "Khởi động khi chưa có phiên",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "No active session and no end control in fresh state"
+      }
+    },
+    "02": {
+      "title": "Bắt đầu phiên mới",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Actual Save UI created a session with a start time in Room"
+      }
+    },
+    "03": {
+      "title": "Bộ đếm thời gian thực",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Actual timer increased from 10s to 16s and persisted start in Room",
+        "API 37": "Actual timer increased from 80s to 88s and persisted start in Room"
+      }
+    },
+    "04": {
+      "title": "Phiên dài hơn 24 giờ",
+      "status": "PASS",
+      "evidence": {
+        "JUnit": [
+          "tickUsesWallClockIncludingLongAndUnknownDurations"
+        ]
+      }
+    },
+    "05": {
+      "title": "Phiên legacy",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Legacy Home and preserved unknown start in APK upgrade Room snapshot"
+      }
+    },
+    "06": {
+      "title": "Đồng hồ thiết bị lùi",
+      "status": "PASS",
+      "evidence": {
+        "JUnit": [
+          "tickUsesWallClockIncludingLongAndUnknownDurations",
+          "clockRollbackDoesNotInventDurationOrChangeOpenState"
+        ]
+      }
+    },
+    "07": {
+      "title": "Hủy kết thúc phiên",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Cancelled confirmation; entire Room snapshot unchanged",
+        "API 37": "Cancelled confirmation; entire Room snapshot unchanged"
+      }
+    },
+    "08": {
+      "title": "Xác nhận kết thúc phiên",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Confirmed actual end, success message and USER_ENDED persisted",
+        "API 37": "Confirmed actual end, success message and USER_ENDED persisted"
+      }
+    },
+    "09": {
+      "title": "Kết thúc thất bại và thử lại",
+      "status": "PASS",
+      "evidence": {
+        "JUnit": [
+          "failedEndRereadsRoomAndKeepsTheSessionRetryable",
+          "endFailureRollsBackBothRowsAndReportsErrorOnMain"
+        ]
+      }
+    },
+    "10": {
+      "title": "Nhấn kết thúc liên tục",
+      "status": "PASS",
+      "evidence": {
+        "JUnit": [
+          "endingWaitsForCommitAndRejectsRepeatedClicks",
+          "repeatedEndDoesNotRewriteEndedSession"
+        ]
+      }
+    },
+    "11": {
+      "title": "Callback dùng ID phiên cũ",
+      "status": "PASS",
+      "evidence": {
+        "JUnit": [
+          "staleEndDoesNotEndNewSession",
+          "oldIdFromDelayedCallbackCannotEndNewSession"
+        ]
+      }
+    },
+    "12": {
+      "title": "Tìm xe giữ nguyên phiên",
+      "status": "PASS",
+      "evidence": {
+        "API 37": "Maps foreground intent and unchanged Room snapshot after returning to ParkPin"
+      }
+    },
+    "13": {
+      "title": "Chuyển phiên từ Lưu xe",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Save switched exactly once after double-tap and confirmation; Room before/after"
+      }
+    },
+    "14": {
+      "title": "Hủy chuyển phiên giữ form và ảnh",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Cancelled real Save switch, kept entered name and photo draft, unchanged Room",
+        "API 37": "Cancel preserved all five text fields, captured GPS, and unchanged Room"
+      }
+    },
+    "15": {
+      "title": "Đặt hiện tại từ Lịch sử",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "History switch confirmed; Room holds both sessions at reactivated location"
+      }
+    },
+    "16": {
+      "title": "Chỉnh sửa giữ nguyên thời gian bắt đầu",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Editing name/replacing image left active session and startedAt intact"
+      }
+    },
+    "17": {
+      "title": "Giữ lịch sử nhiều phiên",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "History switch confirmed; Room holds both sessions at reactivated location"
+      }
+    },
+    "18": {
+      "title": "Kết thúc giữ GPS và ảnh",
+      "status": "PASS",
+      "evidence": {
+        "Retention": {
+          "API 24 unchanged JPEG": true,
+          "API 37 unchanged coordinates": true
+        }
+      }
+    },
+    "19": {
+      "title": "Background và foreground",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Same Room session after background, display 23s versus 16s",
+        "API 37": "Same Room session after background, display 97s versus 88s"
+      }
+    },
+    "20": {
+      "title": "Force-stop và khởi động lại",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Same Room session after force-stop, display 34s versus 23s",
+        "API 37": "Same Room session after force-stop, display 109s versus 97s"
+      }
+    },
+    "21": {
+      "title": "Xoay màn hình",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Landscape and restored portrait screenshots with same active Room snapshot",
+        "API 37": "Landscape and restored portrait screenshots with same active Room snapshot"
+      }
+    },
+    "22": {
+      "title": "Chuyển Fragment liên tục",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Four rapid cycles between three tabs; Home timer resumes and Room snapshot unchanged",
+        "API 37": "Four rapid cycles between three tabs; Home timer resumes and Room snapshot unchanged",
+        "JUnit": [
+          "queuedTabChangesShowMostRecentlySelectedFragment"
+        ]
+      }
+    },
+    "23": {
+      "title": "Một ticker foreground",
+      "status": "PASS",
+      "evidence": {
+        "JUnit": [
+          "pauseAndRecreateLeaveOnlyOneForegroundTick"
+        ]
+      }
+    },
+    "24": {
+      "title": "Callback tới sau khi View bị hủy",
+      "status": "PASS",
+      "evidence": {
+        "JUnit": [
+          "delayedReadsNeverRenderOnStoppedOrDiscardedView",
+          "delayedEndNeverRendersOnDisposedView",
+          "obsoleteSwitchAndDestroyedViewDoNotWrite"
+        ]
+      }
+    },
+    "25": {
+      "title": "Xóa vị trí có nhiều phiên",
+      "status": "PASS",
+      "evidence": {
+        "API 24": "Actual History delete confirmed; cascade warning and Room with two sessions before deletion"
+      }
+    }
+  },
+  "caseCounts": {
+    "PASS": 25,
+    "FAIL": 0,
+    "SKIP": 0,
+    "BLOCKED": 0
+  },
+  "g1ToG4": {
+    "api24": {
+      "Starts with no QA records": "PASS",
+      "Blank name blocked": "PASS",
+      "Save reachable with IME shown": "PASS",
+      "Manual save without GPS permission": "PASS",
+      "Photo draft survives rotation": "PASS",
+      "Rapid save creates one B; B solely active": "PASS",
+      "Replace image and edit persist; old file removed": "PASS",
+      "Remove image persists and cleans file": "PASS",
+      "Reactivation is exclusive": "PASS",
+      "Delete through UI returns empty Room": "PASS",
+      "Three tabs and Back operational": "PASS"
+    },
+    "api37GpsMaps": {
+      "status": "PASS",
+      "api": 37,
+      "permissionDeniedManualFallback": true,
+      "syntheticEmulatorFix": true,
+      "matchesRoomAt7Decimals": true,
+      "mapsForeground": true
+    }
+  },
+  "v3ToV4Upgrade": {
+    "status": "PASS",
+    "api": 24,
+    "serial": "emulator-5568",
+    "installInPlace": true,
+    "firstInstallTimePreserved": true,
+    "parkingSpotsUnchanged": true,
+    "privateJpegSha256": "71d08d7029f44ac70a11a4a79695a75ad1cf83c81010df49c35b133532240830",
+    "legacyStartUnknown": true,
+    "noSyntheticClosedHistory": true,
+    "persistedAfterRestart": true,
+    "legacySwitchPreservedUnknownStart": true,
+    "deletedSpotSessionsAndPhoto": true
+  },
+  "existingAcceptedJavaChangedByP4": [
+    "app/src/main/java/com/tranquochuy/parkpin/MainActivity.java",
+    "app/src/main/java/com/tranquochuy/parkpin/ui/HistoryFragment.java",
+    "app/src/main/java/com/tranquochuy/parkpin/ui/HomeFragment.java",
+    "app/src/main/java/com/tranquochuy/parkpin/ui/SaveParkingFragment.java"
+  ]
+}

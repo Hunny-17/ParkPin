@@ -22,12 +22,17 @@ public final class ParkingRepository {
     private static volatile ParkingRepository instance;
     private final ParkingDao dao;
     private final Context app;
-    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final ExecutorService io;
     private final Handler main = new Handler(Looper.getMainLooper());
 
     private ParkingRepository(Context context) {
+        this(context, ParkPinDatabase.get(context).parkingDao(), Executors.newSingleThreadExecutor());
+    }
+
+    ParkingRepository(Context context, ParkingDao dao, ExecutorService io) {
         app = context.getApplicationContext();
-        dao = ParkPinDatabase.get(context).parkingDao();
+        this.dao = dao;
+        this.io = io;
         run(() -> {
             PhotoStorage.prune(app,new HashSet<>(dao.photoPaths()),
                     System.currentTimeMillis()-24L*60*60*1000);
@@ -99,6 +104,33 @@ public final class ParkingRepository {
 
     public void getHistory(Callback<List<ParkingSpot>> callback) {
         run(dao::getHistory, callback);
+    }
+
+    /** Returns null if there is no open parking session. */
+    public void getActiveParking(Callback<ActiveParking> callback) {
+        run(dao::getActiveParking, callback);
+    }
+
+    /** Returns false for a missing, already closed, or superseded session ID. */
+    public void endSession(long expectedSessionId, Callback<Boolean> callback) {
+        run(() -> dao.endSession(expectedSessionId, System.currentTimeMillis()), callback);
+    }
+
+    public void getLatestSession(long spotId, Callback<ParkingSession> callback) {
+        run(() -> dao.getLatestSession(spotId), callback);
+    }
+
+    public void getSessionsForSpot(long spotId, Callback<List<ParkingSession>> callback) {
+        run(() -> dao.getSessionsForSpot(spotId), callback);
+    }
+
+    public void countSessionsForSpot(long spotId, Callback<Long> callback) {
+        run(() -> dao.countSessionsForSpot(spotId), callback);
+    }
+
+    /** Includes saved locations with no recorded sessions, such as legacy history. */
+    public void getHistoryEntries(Callback<List<ParkingHistoryEntry>> callback) {
+        run(dao::getHistoryEntries, callback);
     }
 
     public void updateDetails(long id, String name, String floor, String zone,

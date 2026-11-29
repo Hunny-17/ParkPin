@@ -1,0 +1,86 @@
+{
+  "P6-01": {
+    "status": "PASS",
+    "label": "Cài cập nhật, khởi chạy và Room V3 → V4",
+    "evidence": "Signed in-place update, installed byte hash and Room V3 → V4 verified on API 35",
+    "file": "device-verification.json"
+  },
+  "P6-02-empty-navigation-validation": {
+    "status": "PASS",
+    "label": "Home/Lịch sử rỗng, ba tab và validation",
+    "evidence": "Home and History empty; tabs and blank name validation verified",
+    "file": "room-invalid-name.json"
+  },
+  "P6-legacy-active": {
+    "status": "SKIP",
+    "label": "Nâng cấp dữ liệu V3 có phiên legacy đang đỗ",
+    "evidence": "Hồ sơ V3 trên điện thoại rỗng. Fixture legacy có dữ liệu đã kiểm thử trên emulator G5-P5.",
+    "file": null
+  },
+  "P6-03-a-timer-edit": {
+    "status": "PASS",
+    "label": "Lưu thủ công, bộ đếm và sửa A giữ phiên",
+    "evidence": "Actual timer advanced and editing A preserved the session and start time",
+    "file": "room-a-edited.json"
+  },
+  "P6-04-a-end-and-reactivate": {
+    "status": "PASS",
+    "label": "Hủy, kết thúc, chạm lặp, đọc Lịch sử và kích hoạt lại A",
+    "evidence": "Cancel unchanged; repeated confirmation ended one session; History and A reactivation verified",
+    "file": "room-a-reactivated.json"
+  },
+  "P6-05-switch-restart-background-tabs": {
+    "status": "PASS",
+    "label": "Hủy/chuyển phiên B, restart, foreground và chuyển tab nhanh",
+    "evidence": "Rapid save created only B; switch, restart, foreground and fast tab switching preserve the Room state",
+    "file": "room-b-restarted.json"
+  },
+  "P6-06-cascade": {
+    "status": "PASS",
+    "label": "Kết thúc B, xóa A và giữ nguyên B",
+    "evidence": "Delete A removes both A sessions and preserves B and its closed session",
+    "file": "room-a-deleted.json"
+  },
+  "P6-07-keyboard-rotation-back": {
+    "status": "PASS",
+    "label": "Bàn phím, xoay, Back",
+    "evidence": "Save was reachable with IME; rotation preserved draft; Back did not write",
+    "file": "room-draft-not-saved.json"
+  },
+  "P6-08-photo-picker-storage": {
+    "status": "PASS",
+    "label": "Photo Picker, preview, lưu, giữ sau restart, đổi và bỏ ảnh",
+    "evidence": "Native Photo Picker, two validated QA JPEGs, restart persistence, edit, replacement and removal; B session preserved",
+    "file": "room-photo-removed.json"
+  },
+  "P6-09-gps-denied": {
+    "status": "PASS",
+    "label": "GPS khi từ chối quyền",
+    "evidence": "Location denial kept the form usable for manual saving",
+    "file": "screenshots/gps-denied.png"
+  },
+  "P6-10-gps-maps": {
+    "status": "PASS",
+    "label": "GPS được cấp quyền và Maps nhận tọa độ",
+    "evidence": "Real GPS captured, Maps received matching coordinates, original permissions restored",
+    "file": "maps-physical.json"
+  },
+  "P6-11-offline-manual": {
+    "status": "PASS",
+    "label": "Lưu thủ công offline",
+    "evidence": "Phone saved manual QA location without a default network; Wi-Fi and data settings restored",
+    "file": "room-offline.json"
+  },
+  "P6-12-cleanup-crash": {
+    "status": "PASS",
+    "label": "Dọn bản ghi QA, đối chiếu crash buffer",
+    "evidence": "Deleted only QA records via UI; no ParkPin crash entry in buffer",
+    "file": "logcat-summary.json"
+  },
+  "P6-13-delete-photo-file": {
+    "status": "PASS",
+    "label": "Cascade và dọn JPEG khi xóa vị trí",
+    "evidence": "Verified the QA JPEG existed before deleting its record and was absent afterward",
+    "file": "room-final.json"
+  }
+}

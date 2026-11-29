@@ -1,0 +1,408 @@
+{
+  "API24": [
+    {
+      "class": "Api24CompatibilityTest",
+      "test": "imagePickerContractResolvesOnApi24",
+      "status": "PASS"
+    },
+    {
+      "class": "Api24CompatibilityTest",
+      "test": "findCarFeedbackDoesNotCrashOnApi24",
+      "status": "PASS"
+    },
+    {
+      "class": "Api24CompatibilityTest",
+      "test": "mainActivityLaunchesOnApi24",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "persistsAfterDatabaseCloseAndReopen",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "savesOneActiveAndArchivesOlder",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "readUpdateAndDelete",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "migration1Through4PreservesExistingParkingRecords",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "reactivationIsAtomicAndIdempotent",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "gpsCoordinatesPersistAndManualUpdatePreservesThem",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "emptyDatabaseAndHistoryOrder",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "multipleActiveRowsBlockUpgradeWithoutChangingLegacyDatabase",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "migratesV3WithoutActiveAndDoesNotInventHistory",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "freshInstallCreatesEmptyV4",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "migratesV2ThroughV4",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "migratesV1ThroughV4",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "closingLegacySessionKeepsUnknownStart",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "migratesV3ActiveAndPreservesGpsMetadataAndPhotoBytes",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "corruptSourceFailsWithoutLeavingOwnedFiles",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "jpegExifOrientationIsAppliedBeforeSaving",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "photoDeletionCannotEscapePrivatePhotoDirectory",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "pruningOldDraftsNeverDeletesReferencedPhotos",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "importedPhotoIsBoundedAndSurvivesSourceDeletion",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "roomPhotoPersistsAndManualGpsUpdatesPreserveIt",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "oversizedSourceIsRejectedAndTemporaryFilesAreCleaned",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "clearingOffscreenPhotoReleasesBitmapAndRejectsLateDecode",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "migration2Through4RetainsGpsAndAddsNullablePhoto",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "savingAnotherSpotSwitchesAndClosesPreviousSession",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "clockRollbackDoesNotInventDurationOrChangeOpenState",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "closeAndReopenPreservesSessionAndSpot",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "editsOfMetadataGpsAndPhotoDoNotRewriteSession",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "reactivatingOldSpotAppendsSessionAndSwitches",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "insertFailureRollsBackNewSpotAndSwitch",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "endingRetainsSpotAndPhotoAndClearsActive",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "deletingSpotCascadesItsOpenAndClosedSessionsOnly",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "settingSameActiveIsIdempotent",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "endingTwiceDoesNotRewriteOrEndAnotherSession",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "saveCreatesFirstOpenSession",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "uniqueSlotRejectsAnotherOpenSession",
+      "status": "PASS"
+    }
+  ],
+  "API37": [
+    {
+      "class": "Api24CompatibilityTest",
+      "test": "imagePickerContractResolvesOnApi24",
+      "status": "SKIP"
+    },
+    {
+      "class": "Api24CompatibilityTest",
+      "test": "findCarFeedbackDoesNotCrashOnApi24",
+      "status": "SKIP"
+    },
+    {
+      "class": "Api24CompatibilityTest",
+      "test": "mainActivityLaunchesOnApi24",
+      "status": "SKIP"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "persistsAfterDatabaseCloseAndReopen",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "savesOneActiveAndArchivesOlder",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "readUpdateAndDelete",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "migration1Through4PreservesExistingParkingRecords",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "reactivationIsAtomicAndIdempotent",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "gpsCoordinatesPersistAndManualUpdatePreservesThem",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingDaoTest",
+      "test": "emptyDatabaseAndHistoryOrder",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "multipleActiveRowsBlockUpgradeWithoutChangingLegacyDatabase",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "migratesV3WithoutActiveAndDoesNotInventHistory",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "freshInstallCreatesEmptyV4",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "migratesV2ThroughV4",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "migratesV1ThroughV4",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "closingLegacySessionKeepsUnknownStart",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingMigrationTest",
+      "test": "migratesV3ActiveAndPreservesGpsMetadataAndPhotoBytes",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "corruptSourceFailsWithoutLeavingOwnedFiles",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "jpegExifOrientationIsAppliedBeforeSaving",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "photoDeletionCannotEscapePrivatePhotoDirectory",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "pruningOldDraftsNeverDeletesReferencedPhotos",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "importedPhotoIsBoundedAndSurvivesSourceDeletion",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "roomPhotoPersistsAndManualGpsUpdatesPreserveIt",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "oversizedSourceIsRejectedAndTemporaryFilesAreCleaned",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "clearingOffscreenPhotoReleasesBitmapAndRejectsLateDecode",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingPhotoTest",
+      "test": "migration2Through4RetainsGpsAndAddsNullablePhoto",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "savingAnotherSpotSwitchesAndClosesPreviousSession",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "clockRollbackDoesNotInventDurationOrChangeOpenState",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "closeAndReopenPreservesSessionAndSpot",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "editsOfMetadataGpsAndPhotoDoNotRewriteSession",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "reactivatingOldSpotAppendsSessionAndSwitches",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "insertFailureRollsBackNewSpotAndSwitch",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "endingRetainsSpotAndPhotoAndClearsActive",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "deletingSpotCascadesItsOpenAndClosedSessionsOnly",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "settingSameActiveIsIdempotent",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "endingTwiceDoesNotRewriteOrEndAnotherSession",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "saveCreatesFirstOpenSession",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSessionDaoTest",
+      "test": "uniqueSlotRejectsAnotherOpenSession",
+      "status": "PASS"
+    }
+  ],
+  "JVM": [
+    {
+      "class": "GpsFixTest",
+      "test": "navigationUriUsesLocaleIndependentDecimalPoint",
+      "status": "PASS"
+    },
+    {
+      "class": "GpsFixTest",
+      "test": "acceptsValidCoordinatesIncludingZero",
+      "status": "PASS"
+    },
+    {
+      "class": "GpsFixTest",
+      "test": "assignsOptionalFixWithoutChangingManualData",
+      "status": "PASS"
+    },
+    {
+      "class": "ParkingSpotTest",
+      "test": "createNormalizesManualInput",
+      "status": "PASS"
+    }
+  ]
+}

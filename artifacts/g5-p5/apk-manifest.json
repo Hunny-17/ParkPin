@@ -1,0 +1,42 @@
+{
+  "gitHead": "364ae23d90715e5bdbda387882d35b598b41c9ff",
+  "sourceFingerprint": "78077a9163e30ecc7e55f887aaac9a551dcb5180088d130e8c7ec826be483adc",
+  "sourceManifest": "source-final.json",
+  "sha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095",
+  "sizeBytes": 7886021,
+  "file": "parkpin-g5-p5-debug.apk",
+  "applicationId": "com.tranquochuy.parkpin",
+  "versionName": "0.5.0-g4-dev",
+  "versionCode": 5,
+  "minSdk": 24,
+  "targetSdk": 37,
+  "build": {
+    "variant": "debug",
+    "debuggable": true,
+    "signing": "local Android debug certificate",
+    "gradle": "9.6.0",
+    "sdk": 37,
+    "jdk": "17.0.21.1"
+  },
+  "signingCertificateSha256": "d00a89ab8631310f2fa8bdc6b3d8471d17dd2078116b7fdc0eb4a00e8ba4a0f4",
+  "instrumentationApkSha256": "b4a9d1a84a252548073b09701ab85e9e27a1d4f3c15d165ea62776a75154888f",
+  "deviceInstallations": {
+    "24": {
+      "serial": "emulator-5568",
+      "sha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095",
+      "installedSha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095",
+      "upgrade": true,
+      "avd": "ParkPin_G5P4_API24",
+      "postAcceptanceSha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095"
+    },
+    "37": {
+      "serial": "emulator-5570",
+      "sha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095",
+      "installedSha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095",
+      "upgrade": false,
+      "avd": "ParkPin_G5P4_API37",
+      "postAcceptanceSha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095"
+    }
+  },
+  "physicalDeviceQA": "SKIP"
+}

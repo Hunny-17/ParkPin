@@ -1,0 +1,58 @@
+{
+  "acceptedApkSha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095",
+  "androidApi": 35,
+  "PHY-10": {
+    "rotationTimerContinuity": "PASS",
+    "samples": [
+      {
+        "orientation": "initial",
+        "uiRotation": 0,
+        "secondsDisplayed": 198,
+        "expectedSeconds": 199
+      },
+      {
+        "orientation": "landscape",
+        "uiRotation": 1,
+        "secondsDisplayed": 215,
+        "expectedSeconds": 216
+      },
+      {
+        "orientation": "portrait",
+        "uiRotation": 0,
+        "secondsDisplayed": 225,
+        "expectedSeconds": 226
+      }
+    ],
+    "sessionUnchanged": true,
+    "rotationSettingsRestored": true,
+    "schedulerMultiplicityMeasuredOnPhone": false
+  },
+  "PHY-11": {
+    "status": "PASS",
+    "usedHomeFindCar": true,
+    "mapsForeground": true,
+    "intentMatchesRoomToDecimals": 7,
+    "openSessionUnchanged": true
+  },
+  "PHY-14": {
+    "status": "PASS",
+    "endReason": "USER_ENDED",
+    "positionAndGpsMetadataUnchanged": true,
+    "jpegBytesUnchanged": true
+  },
+  "PHY-19": {
+    "status": "PASS",
+    "deletedOnlyConfirmedQaPlaceAndItsSessions": true,
+    "otherQaPlaceAndSessionRetained": true,
+    "otherQaJpegUnchanged": true
+  },
+  "preciseCoordinatesPersistedInEvidence": false,
+  "qaCleanup": {
+    "verified": true,
+    "remainingRoomSpots": 0,
+    "remainingRoomSessions": 0,
+    "remainingPrivateQaJpegs": 0,
+    "externalQaFixtureRemoved": true,
+    "parkpinCrashEntries": 0
+  }
+}

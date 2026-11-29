@@ -16,3 +16,8 @@ Thumbs.db
 google-services.json
 .env
 .env.*
+
+# Keep generated QA data and the local Gradle daemon JDK setting outside Git.
+/.qa-tools/
+/gradle/gradle-daemon-jvm.properties
+/artifacts/g5-p[2-6]/**

@@ -1,0 +1,91 @@
+{
+  "version": 4,
+  "schema": [
+    {
+      "type": "index",
+      "name": "index_parking_sessions_openSlot",
+      "tbl_name": "parking_sessions",
+      "sql": "CREATE UNIQUE INDEX index_parking_sessions_openSlot ON parking_sessions(openSlot)"
+    },
+    {
+      "type": "index",
+      "name": "index_parking_sessions_parkingSpotId",
+      "tbl_name": "parking_sessions",
+      "sql": "CREATE INDEX index_parking_sessions_parkingSpotId ON parking_sessions(parkingSpotId)"
+    },
+    {
+      "type": "index",
+      "name": "index_parking_spots_active",
+      "tbl_name": "parking_spots",
+      "sql": "CREATE INDEX `index_parking_spots_active` ON `parking_spots` (`active`)"
+    },
+    {
+      "type": "table",
+      "name": "parking_sessions",
+      "tbl_name": "parking_sessions",
+      "sql": "CREATE TABLE parking_sessions (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, parkingSpotId INTEGER NOT NULL, startedAt INTEGER, endedAt INTEGER, endReason TEXT, openSlot INTEGER, FOREIGN KEY(parkingSpotId) REFERENCES parking_spots(id) ON UPDATE NO ACTION ON DELETE CASCADE)"
+    },
+    {
+      "type": "table",
+      "name": "parking_spots",
+      "tbl_name": "parking_spots",
+      "sql": "CREATE TABLE `parking_spots` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `placeName` TEXT NOT NULL, `floor` TEXT NOT NULL, `zone` TEXT NOT NULL, `columnLabel` TEXT NOT NULL, `note` TEXT NOT NULL, `active` INTEGER NOT NULL, `latitude` REAL, `longitude` REAL, `accuracyMeters` REAL, `locationCapturedAt` INTEGER, `photoPath` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)"
+    }
+  ],
+  "spots": [
+    {
+      "id": 1,
+      "placeName": "G5P2_QA_ARCHIVE",
+      "floor": "",
+      "zone": "",
+      "columnLabel": "",
+      "note": "",
+      "active": 0,
+      "latitude": null,
+      "longitude": null,
+      "accuracyMeters": null,
+      "locationCapturedAt": null,
+      "photoPath": null,
+      "createdAt": 1795673228531,
+      "updatedAt": 1795673228531
+    },
+    {
+      "id": 2,
+      "placeName": "G5P2_QA_ACTIVE",
+      "floor": "B2",
+      "zone": "G5",
+      "columnLabel": "P24",
+      "note": "Synthetic QA",
+      "active": 1,
+      "latitude": null,
+      "longitude": null,
+      "accuracyMeters": null,
+      "locationCapturedAt": null,
+      "photoPath": "0c9016f5-6e20-46f6-b6b9-0a490ddbb415.jpg",
+      "createdAt": 1795673300629,
+      "updatedAt": 1795673300629
+    }
+  ],
+  "sessions": [
+    {
+      "id": 1,
+      "parkingSpotId": 2,
+      "startedAt": null,
+      "endedAt": null,
+      "endReason": null,
+      "openSlot": 1
+    }
+  ],
+  "foreignKeys": [
+    {
+      "id": 0,
+      "seq": 0,
+      "table": "parking_spots",
+      "from": "parkingSpotId",
+      "to": "id",
+      "on_update": "NO ACTION",
+      "on_delete": "CASCADE",
+      "match": "NONE"
+    }
+  ]
+}

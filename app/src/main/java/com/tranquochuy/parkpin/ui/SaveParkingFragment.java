@@ -24,6 +24,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import com.tranquochuy.parkpin.data.ActiveParking;
 import androidx.fragment.app.Fragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -47,6 +49,8 @@ public class SaveParkingFragment extends Fragment {
     @Nullable private CancellationTokenSource pendingRequest;
     private PhotoDraftViewModel photoDraft;
     private boolean loadingRecord;
+    private ParkingLifecycleController lifecycle;
+    private AlertDialog switchDialog;
     private final ActivityResultLauncher<PickVisualMediaRequest> photoPicker =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
                 if(uri!=null) {
@@ -85,6 +89,8 @@ public class SaveParkingFragment extends Fragment {
         MaterialButton save = view.findViewById(R.id.btn_save_parking);
         TextView status = view.findViewById(R.id.save_status);
         ParkingRepository repository = ParkingRepository.get(requireContext());
+        ParkingLifecycleController controller = ParkingLifecycleController.create(repository);
+        lifecycle = controller;
         photoDraft=new ViewModelProvider(this).get(PhotoDraftViewModel.class);
         loadingRecord=editId>0&&!photoDraft.initialized();
         if(editId<=0)photoDraft.initialize(null);
@@ -212,16 +218,43 @@ public class SaveParkingFragment extends Fragment {
                         value(column), value(note), newGpsFix ? currentFix : null,
                         photoDraft.current().changed,photoDraft.current().path,updateCallback);
             } else {
-                repository.saveActive(placeName, value(floor), value(zone),
-                        value(column), value(note), currentFix,photoDraft.current().path,new ParkingRepository.Callback<Long>() {
-                    @Override public void onResult(Long id) {
-                        photoDraft.markSaved();
+                String floorValue = value(floor);
+                String zoneValue = value(zone);
+                String columnValue = value(column);
+                String noteValue = value(note);
+                GpsFix fix = currentFix;
+                PhotoDraftViewModel draft = photoDraft;
+                String path = draft.current().path;
+                status.setText("Đang kiểm tra phiên đỗ...");
+                controller.prepareSwitch(null, new ParkingLifecycleController.SwitchListener() {
+                    @Override public void confirm(ActiveParking previous) {
+                        if (getView() == view) {
+                            switchDialog = ParkingDialogs.confirmSwitch(
+                                    requireContext(), previous, placeName, controller);
+                            switchDialog.setOnDismissListener(dialog -> switchDialog = null);
+                        }
                     }
-                    @Override public void onError(@NonNull Exception error) {
-                        photoDraft.finishSave();
-                        if (getView() != view) return;
-                        status.setText("Lưu thất bại: " + error.getMessage());
-                        save.setEnabled(true);
+                    @Override public void write() {
+                        status.setText("Đang lưu trên thiết bị...");
+                        repository.saveActive(placeName, floorValue, zoneValue, columnValue,
+                                noteValue, fix, path, new ParkingRepository.Callback<Long>() {
+                            @Override public void onResult(Long id) {
+                                controller.switchFinished();
+                                draft.markSaved();
+                            }
+                            @Override public void onError(@NonNull Exception error) {
+                                controller.switchFinished();
+                                failed("Lưu thất bại: " + error.getMessage());
+                            }
+                        });
+                    }
+                    @Override public void cancelled() {
+                        draft.finishSave();
+                        if (getView() == view) status.setText("Dữ liệu chỉ lưu trên thiết bị · Không cần mạng");
+                    }
+                    @Override public void failed(String message) {
+                        draft.finishSave();
+                        if (getView() == view) status.setText(message);
                     }
                 });
             }
@@ -307,6 +340,12 @@ public class SaveParkingFragment extends Fragment {
     }
 
     @Override public void onDestroyView() {
+        if (lifecycle != null) {
+            lifecycle.cancelSwitch();
+            lifecycle.dispose();
+            lifecycle = null;
+        }
+        if (switchDialog != null) switchDialog.dismiss();
         if (pendingRequest != null) {
             pendingRequest.cancel();
             pendingRequest = null;

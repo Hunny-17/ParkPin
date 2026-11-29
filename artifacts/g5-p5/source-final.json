@@ -1,0 +1,313 @@
+{
+  "buildInputCount": 75,
+  "buildInputs": {
+    "app/build.gradle": {
+      "sha256": "1bf802f221c27a06a07da5c95116069b88023cb64125e7393d239e8e389d71bc",
+      "tracked": true
+    },
+    "app/src/androidTest/java/com/tranquochuy/parkpin/NavigationRapidSwitchTest.java": {
+      "sha256": "de4380568165b63f1353fee9d39eec9dfa8f480d589e0f30d026b3cbef8f0f6c",
+      "tracked": false
+    },
+    "app/src/androidTest/java/com/tranquochuy/parkpin/data/Api24CompatibilityTest.java": {
+      "sha256": "1b21768837cab4078fe86d32c9b2056d1150d7f392ffaaedb42ad656d2d9fcf7",
+      "tracked": true
+    },
+    "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingDaoTest.java": {
+      "sha256": "4e59eacf3b20ac7a4c850636d2bf92403f6050f8526a1096b747a019fc45e102",
+      "tracked": true
+    },
+    "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingLifecycleRepositoryTest.java": {
+      "sha256": "223723187d4158b763fca833e4a3a78b0e0f4c06334e908c02de0f2314496a86",
+      "tracked": false
+    },
+    "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingMigrationTest.java": {
+      "sha256": "b63188772074a7af6c7bf615a84e8a5490d8b36faf5f7801744689c5d6788722",
+      "tracked": false
+    },
+    "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingPhotoTest.java": {
+      "sha256": "80c4072876402657d2ca08e18245da074d1bb5283299201f13a6dec914bc3a7a",
+      "tracked": true
+    },
+    "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingSessionDaoTest.java": {
+      "sha256": "bd9efb6d6f7ea67e91642c324d50eb960a9be3347f036407c24d9804a06fc05c",
+      "tracked": false
+    },
+    "app/src/androidTest/java/com/tranquochuy/parkpin/ui/ParkingTickerLifecycleTest.java": {
+      "sha256": "387031a7fee83aa66270feadefdc800af43e39bb3a66a52cec8dd1be89d36df6",
+      "tracked": false
+    },
+    "app/src/main/AndroidManifest.xml": {
+      "sha256": "2f0a6b1bd3e7582fd0f920d9c047de763b752391fc8babfc4bceb10c2d7d66dc",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/MainActivity.java": {
+      "sha256": "30e806080175a972a777d3010ff49e2fdc60ffd3caae6ddbe1bcfe508b621897",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ActiveParking.java": {
+      "sha256": "427ad51faf17928a10bb04e0645ab73c0995c1f472b8c05e024ffe7f8811042b",
+      "tracked": false
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/GpsFix.java": {
+      "sha256": "d2b139eb19c118744516877da204613130927f68e1eca293a14d5e66aef98d2d",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ParkPinDatabase.java": {
+      "sha256": "e9cfe8ac03e2eacb6cf595a9fbe69a3b5c9b1a421337c3b7ef0ccfb7039d6bfb",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ParkingDao.java": {
+      "sha256": "aadc656a62e960088602ca36ea17bad77a6533bdb596c59f8abec553eb65130b",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ParkingDuration.java": {
+      "sha256": "4f76e9cfcf905e3080927e57945ef04e4b9dd162fb5d2f884221dd590ab7b64d",
+      "tracked": false
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ParkingHistoryEntry.java": {
+      "sha256": "ee0608936cd9589cc36a68bb9ba65f50b2f8bb027699df43625008e8f634d05d",
+      "tracked": false
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ParkingRepository.java": {
+      "sha256": "c8a415ad4fa5c1e2e23d8788ff0f196b5b5deac71070de6ef3ae5574dbc64d0e",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ParkingSession.java": {
+      "sha256": "9566ad690e1547d7eab145c4c5773bbfdc3affe31e74ed849cb372857fc22e7d",
+      "tracked": false
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ParkingSessionDao.java": {
+      "sha256": "857139bf8c70a1ad93b22f1692722e17ab12b54794a2f2cf731de4916ccd342a",
+      "tracked": false
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/data/ParkingSpot.java": {
+      "sha256": "63e12a08882c826644576adbf87aa87213c5e604f621ce8a33e55cd3624f52ef",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/navigation/MapsNavigation.java": {
+      "sha256": "a1220edbdfc7dea50aa1a9f8f07f144ae4cd126ecddb9bf851b940816c630cb0",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/photos/PhotoDraftViewModel.java": {
+      "sha256": "d7a48958b1050e982bd99ef4a2d0774ef251f182fec1df79d74e4e88c8bf376f",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/photos/PhotoStorage.java": {
+      "sha256": "f0a58f1bbe333e4c17f98791149578d73cbc6c5b3bf9553bbedc859cbeafae8f",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/photos/PhotoViews.java": {
+      "sha256": "87bd58fe4e78f12e91d54f30aacfef2f6f326139fe1851a3a724869c117d62ee",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/ui/HistoryFragment.java": {
+      "sha256": "36faec452acc3783976de8aa4d62c556cf86ae3c55f78d18d1167f7691c7d342",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/ui/HomeFragment.java": {
+      "sha256": "1f25310b0a88dafe9a52c96564af37d9dea8f821a5bb05665aa3a96a0a7ac184",
+      "tracked": true
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/ui/ParkingDialogs.java": {
+      "sha256": "9f234f4b69c61b1de9cedd9c4f849cac05c99f9eb049816b34c5bac1d8c2465d",
+      "tracked": false
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/ui/ParkingLifecycleController.java": {
+      "sha256": "5b3b60e76b148b6e3a5cdbe873c5f6884f15106aa99fe5be582ea57cba550ad4",
+      "tracked": false
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/ui/ParkingSessionText.java": {
+      "sha256": "75ab31eb1822e06ae359e3d10be0658243824026b3ebd4b37053c889a149b122",
+      "tracked": false
+    },
+    "app/src/main/java/com/tranquochuy/parkpin/ui/SaveParkingFragment.java": {
+      "sha256": "3497e4909b8d765ce0c6c462707d65c8f2e03450c63a27f24836be58358769cf",
+      "tracked": true
+    },
+    "app/src/main/res/color/selector_bottom_nav.xml": {
+      "sha256": "87f0193852e6603c7f77b89602c39a107f7b81cb89bbdcd9f2f1ab880f20c2d4",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/bg_logo.xml": {
+      "sha256": "1a23ae61e4cb5b5338a427658a3fe310b61653a12328893f99380af4469b3672",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/bg_logo_soft.xml": {
+      "sha256": "9efd643c3cd2bdaf7ab8075c497cca9b6a1e2117e57eabc7af889150b11a80fc",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/bg_map_preview.xml": {
+      "sha256": "ce3b0f9dcbf291f381f194afe588e4a941ca8b0456af8cd672d18a84e4df06ab",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/bg_parking_timer.xml": {
+      "sha256": "25a4e0c3c035b48cdda0196639a591a1a1cdeb58316f74b5f8ac10936ecac434",
+      "tracked": false
+    },
+    "app/src/main/res/drawable/bg_photo_placeholder.xml": {
+      "sha256": "121daaa971a778b8c13f11b55009977d2babac711dba6dc3c1e93d0dae0c988d",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/bg_pill_gray.xml": {
+      "sha256": "d79eaa429a0e2940eba533092fa817ca37002f979e13e4356b9a90a5100a3405",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/bg_tag.xml": {
+      "sha256": "0773676e11619a2ba4cd0cdfb1ff89cabfbc82b3162e13ad816fc0d368dba1f0",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/bg_white_tag.xml": {
+      "sha256": "0c2db49276b46031762eb47af48127c38a2b24457d2dc5958383bba38fdbc767",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_arrow.xml": {
+      "sha256": "a5b0fa58777c28662f6516fee4a63546ca3be749fef43bddffa30224a390fa9d",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_camera.xml": {
+      "sha256": "81e10087281c5458ebfd2ff25f1901d5ef1d6696c3b885da3610b1202e2ac3e3",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_car.xml": {
+      "sha256": "4963ce3f0bfd97fa0cba299120c81d2e54926c8ce141a568e78b45e5efa7360b",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_check.xml": {
+      "sha256": "4fd5db871ce072c3ba3c23cd40bdc1768fefc12ef9dce3ae7d1e940f4f5a1ad1",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_clock.xml": {
+      "sha256": "ec21290bb3f2ee5b80a1f1d8a530ee30a869e95519b80947a6aa483c3eb3140c",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_filter.xml": {
+      "sha256": "48038280592732ae3ef62089577311b04c59a29686d968a8e60a6763c8b62184",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_history.xml": {
+      "sha256": "ff718dd72fcdf81cbfdc773158a69fc72ad347dee8ddf0a4a9811027787b9b33",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_home.xml": {
+      "sha256": "eb7869caaeeee7293cee5b889191b3aff12cd441216d04805939f1b78849c835",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_image.xml": {
+      "sha256": "af4e50237e384a021e473213d5fc8be08cf27f821ac5fc00977b844aa2b94025",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_info.xml": {
+      "sha256": "4d94b95f18c870684b0a146816ddf7a2a576358face2531265457946da62c681",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_launcher.xml": {
+      "sha256": "12a3764555ef5da163d2b301abd801f603378db2699b9ad2fdbe7dcc7d700709",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_location.xml": {
+      "sha256": "49be4028cf05cacc1498c2b4bb3f26a97c40a1f691deabad70af534e795a4db0",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_more.xml": {
+      "sha256": "04379fcbd3cb0a320bee429533c980d7bb5c0b8c8c308a37ef32f6a27b6be341",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_navigation.xml": {
+      "sha256": "07d67c1ab1e625d90f7259ce668399ed12f710aebfdbe8d4bc232aab848c87f1",
+      "tracked": true
+    },
+    "app/src/main/res/drawable/ic_pin.xml": {
+      "sha256": "c566441c21119fa9deb590bfe3b29626b16687a2b4ab66ad3e3c786f0abffa21",
+      "tracked": true
+    },
+    "app/src/main/res/layout/activity_main.xml": {
+      "sha256": "27aceb325955432216f88e2498873158127a7af923754096651113c83845ecb8",
+      "tracked": true
+    },
+    "app/src/main/res/layout/item_parking_spot.xml": {
+      "sha256": "262f4ab74600d79f2ba376b07a2ca404ef3c1efb09997996c65d4f47e98c3d6c",
+      "tracked": true
+    },
+    "app/src/main/res/layout/screen_history.xml": {
+      "sha256": "6d462663ba35ceb1ce577cf0a364e64cc095287587c48585932d91ef83ecbdad",
+      "tracked": true
+    },
+    "app/src/main/res/layout/screen_home.xml": {
+      "sha256": "ab4edb4101c7be1af174a206d295b12d7c358c3323078ef1ea4f7f69999b7d29",
+      "tracked": true
+    },
+    "app/src/main/res/layout/screen_save_parking.xml": {
+      "sha256": "bf840e96476223c6350341b54538b684dfdc2462c939e04e5ee46140102d58b5",
+      "tracked": true
+    },
+    "app/src/main/res/menu/menu_bottom_navigation.xml": {
+      "sha256": "8d29b9c37bca388a767b48e98697649e49380165da5858bf57b70b65b26c6d85",
+      "tracked": true
+    },
+    "app/src/main/res/values/colors.xml": {
+      "sha256": "1a069751a3fe6ffc81103de43d14dbc1c5b944ce7c2d4fffded3e3ca2dd582b5",
+      "tracked": true
+    },
+    "app/src/main/res/values/strings.xml": {
+      "sha256": "0e82b6f5e16e3279cd969c00deb5ac8b92ceb489d430262b2f961d67c01c73ae",
+      "tracked": true
+    },
+    "app/src/main/res/values/styles.xml": {
+      "sha256": "f9974e3963b9394006e470376b4cf6a04a47b6ff3e2d944be102d606caf4c7ee",
+      "tracked": true
+    },
+    "app/src/test/java/com/tranquochuy/parkpin/data/GpsFixTest.java": {
+      "sha256": "96d5c938bc79f95be92e6ab73600a95f6911604de816be57d456c106f02f84fb",
+      "tracked": true
+    },
+    "app/src/test/java/com/tranquochuy/parkpin/data/ParkingDurationTest.java": {
+      "sha256": "041bc3b10aaf32a164fd9fb084584bba0d3bce867ac62b29bf58a8b04f4e69af",
+      "tracked": false
+    },
+    "app/src/test/java/com/tranquochuy/parkpin/data/ParkingSpotTest.java": {
+      "sha256": "d07789adeb65e1a7ee12cdac6b3cf8f3715f55c5875cde21731e2c355c6638a9",
+      "tracked": true
+    },
+    "app/src/test/java/com/tranquochuy/parkpin/ui/ParkingLifecycleControllerTest.java": {
+      "sha256": "b901b437d689c6574d1fb7abce79683d62e370ae041da3438c2b2384aac7863a",
+      "tracked": false
+    },
+    "build.gradle": {
+      "sha256": "0602fa185d40c269abdb93e7f96bcd7566f43d4c91a48728c907ae8c80450198",
+      "tracked": true
+    },
+    "gradle.properties": {
+      "sha256": "03c3cca2020011c3b4ba93a657a64b96f603be460115faeeab4429440068891d",
+      "tracked": true
+    },
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "sha256": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
+      "tracked": true
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "sha256": "06dca6f3fc6f4d76f658c23a06f3149e9b68675510e272694ad5d32fd30cabdd",
+      "tracked": true
+    },
+    "gradlew": {
+      "sha256": "e01b5c97892572c82405c02b96a3382379100e7d825ce7c48883d95c26928750",
+      "tracked": true
+    },
+    "gradlew.bat": {
+      "sha256": "d228565307df93fcd8dcaf83f7cdbaf17de2f147fc602f4c8e6938033aa3bc20",
+      "tracked": true
+    },
+    "settings.gradle": {
+      "sha256": "3921f3b94f8113d1710cdc8b2f5e15fffd83024dd2887e471aba88d15200ef36",
+      "tracked": true
+    }
+  },
+  "canonicalEncoding": "UTF-8 sorted relative paths + NUL + lowercase SHA-256 + LF",
+  "excludedLocalGradleCriteria": {
+    "path": "gradle/gradle-daemon-jvm.properties",
+    "reason": "User JDK 25 criteria kept local. QA uses accepted JDK 17.",
+    "sha256": "6c13aa5ba36690ccfbbb25a8807d01d98c15833e446d7ae82ddc726472cb8ef7"
+  },
+  "gitHead": "364ae23d90715e5bdbda387882d35b598b41c9ff",
+  "sourceFingerprint": "78077a9163e30ecc7e55f887aaac9a551dcb5180088d130e8c7ec826be483adc"
+}

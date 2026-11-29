@@ -1,10 +1,10 @@
 # ParkPin — Android Native
 
-Ứng dụng ghi nhớ nơi đỗ xe. G1 Navigation, G2 Room + CRUD và G3 GPS + Maps đã tích hợp vào `main`. G4 Photo Picker và lưu ảnh đang ở branch `codex/g4-photo-picker`, đã nghiệm thu Emulator. GPS và ảnh đều tùy chọn khi lưu vị trí.
+Ứng dụng Android ghi nhớ nơi đỗ xe và theo dõi phiên đỗ. G1–G4 đã tích hợp vào `main`. G5 bổ sung vòng đời phiên đỗ và Room V4, đã nghiệm thu trên emulator và thiết bị thật. GPS và ảnh đều tùy chọn khi lưu vị trí.
 
 ## Tech stack
 - Java 17 + XML + AndroidX AppCompat/Fragment
-- Room 2.8.5, lưu trữ offline, repository bất đồng bộ và migration v1→v2→v3 không mất dữ liệu
+- Room 2.8.5, lưu trữ offline, repository bất đồng bộ và migration tại chỗ V1 → V2 → V3 → V4
 - AndroidX Photo Picker, ảnh JPEG riêng trên thiết bị; AndroidX ExifInterface 1.4.2
 - Google Play services location 21.4.0 cho GPS một lần khi người dùng yêu cầu
 - AGP 9.4.0, Gradle Wrapper 9.6.0
@@ -45,12 +45,20 @@ Wrapper scripts/JAR được lấy từ nguồn chính thức `gradle/gradle` ta
 - Bản sao ảnh riêng vẫn tồn tại sau restart hoặc xóa ảnh nguồn; thay/xóa ảnh dọn file không còn dùng.
 - Nguồn tối đa 20 MB, ảnh chuẩn hóa JPEG cạnh dài tối đa 1600 px; không cần quyền đọc toàn bộ thư viện ảnh.
 - [Nghiệm thu G4](docs/G4_ACCEPTANCE.md): JVM 4/4, instrumentation 16/16, UI ảnh/GPS/Maps 16/16, migration APK thật, CRUD 10/10 và hồi quy 6/6 PASS. Lint 0 errors/108 warnings; phạm vi API và giới hạn ghi trong báo cáo.
-- [Bằng chứng](artifacts/g4/), [thiết kế và vòng đời ảnh](docs/G4_DESIGN.md). G4 đi qua PR riêng, chưa tự merge vào main.
+- G4 đã merge vào `main` qua [PR #4](https://github.com/Hunny-17/ParkPin/pull/4). Bản G1–G4 đã đạt [nghiệm thu phát hành trên điện thoại thật](docs/RELEASE_QA.md). [Bằng chứng G4](artifacts/g4/) · [Thiết kế và vòng đời ảnh](docs/G4_DESIGN.md)
+
+## G5 Vòng đời phiên đỗ
+
+- Home hiển thị thời lượng phiên đang mở. **Đã lấy xe** kết thúc phiên và giữ vị trí, GPS và ảnh.
+- **Đặt hiện tại** mở phiên mới tại vị trí đã lưu. Khi xác nhận chuyển, phiên trước được kết thúc và lưu trong lịch sử.
+- Lịch sử hiển thị số phiên và phiên gần nhất. Xóa vị trí sau xác nhận sẽ xóa các phiên liên quan và ảnh riêng của vị trí đó.
+- Nghiệm thu tích hợp gồm 10/10 nhóm kỹ thuật, 15/15 bước nghiệp vụ và 13/13 ca bắt buộc trên điện thoại thật. [Báo cáo tổng hợp G5](docs/G5_ACCEPTANCE.md)
 
 ## Trạng thái / tài liệu
 - [Roadmap MVP 14 ngày](docs/ROADMAP.md)
 - [Checklist nghiệm thu G1](docs/G1_ACCEPTANCE.md)
 - [Nghiệm thu G2](docs/G2_ACCEPTANCE.md): clean build PASS, JVM 1/1, instrumentation 5/5, CRUD 10/10 và hồi quy 6/6 trên Emulator ngày 23/11/2026. [Bằng chứng](artifacts/g2/). G2 đã merge ngày 23/11/2026.
 - [Nghiệm thu G3](docs/G3_ACCEPTANCE.md): GPS, nâng cấp Room v1→v2, Maps Intent và hồi quy G1/G2 trên bản sao AVD Medium_Phone riêng, không xóa dữ liệu AVD gốc.
+- [Bước tiếp theo trên roadmap](docs/ROADMAP.md) là U7, sau đó G6.
 
 **QA G1 ngày 23/11/2026:** Build sạch JDK 17 PASS; Emulator API 37.2 **9/9 PASS**; Visual và Crash/Regression PASS. Đã sửa lỗi Bottom Navigation cộng lặp keyboard insets. [`artifacts/g1/`](artifacts/g1/) có ảnh thật, build log và script ADB chạy lại. CI commit nghiệm thu và trạng thái Ready for Review được cập nhật trên [PR #1](https://github.com/Hunny-17/ParkPin/pull/1) sau push; chỉ merge khi CI HEAD mới SUCCESS.

@@ -1,0 +1,10 @@
+{
+  "app/src/main/java/com/tranquochuy/parkpin/data/ParkingDao.java": "e2e729f6d61721af68d6052077a68bd5f2109a3214635e44a1c8858bcce3357a",
+  "app/src/main/java/com/tranquochuy/parkpin/data/ParkingSession.java": "9566ad690e1547d7eab145c4c5773bbfdc3affe31e74ed849cb372857fc22e7d",
+  "app/src/main/java/com/tranquochuy/parkpin/data/ParkingSessionDao.java": "857139bf8c70a1ad93b22f1692722e17ab12b54794a2f2cf731de4916ccd342a",
+  "app/src/main/java/com/tranquochuy/parkpin/data/ParkPinDatabase.java": "e9cfe8ac03e2eacb6cf595a9fbe69a3b5c9b1a421337c3b7ef0ccfb7039d6bfb",
+  "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingDaoTest.java": "4e59eacf3b20ac7a4c850636d2bf92403f6050f8526a1096b747a019fc45e102",
+  "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingMigrationTest.java": "b63188772074a7af6c7bf615a84e8a5490d8b36faf5f7801744689c5d6788722",
+  "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingPhotoTest.java": "80c4072876402657d2ca08e18245da074d1bb5283299201f13a6dec914bc3a7a",
+  "app/src/androidTest/java/com/tranquochuy/parkpin/data/ParkingSessionDaoTest.java": "bd9efb6d6f7ea67e91642c324d50eb960a9be3347f036407c24d9804a06fc05c"
+}

@@ -1,0 +1,17 @@
+{
+  "baselinePP-VIS-01": "FAIL",
+  "PP-VIS-01": "PASS",
+  "touchTargetDp": [77, 48],
+  "openedScreenshots": {
+    "api37/screenshots/home-active.png": "Home đang đỗ, bộ đếm và ảnh QA",
+    "api37/screenshots/home-ended.png": "Home báo kết thúc phiên",
+    "api24/screenshots/legacy-full.png": "Phiên legacy, nội dung thời lượng không xác định hiển thị đầy đủ",
+    "api37/screenshots/dialog-end.png": "Dialog kết thúc phiên",
+    "api37/screenshots/dialog-switch.png": "Dialog chuyển phiên với chế độ máy bay",
+    "api37/screenshots/history-multi-session.png": "Lịch sử có nhiều phiên, kèm lý do chuyển phiên",
+    "api37/screenshots/history-after-delete.png": "Lịch sử sau xóa A, chỉ còn B và ảnh B",
+    "api24/screenshots/PP-VIS-01-after.png": "Màn hình 320 dp, viền và nhãn nút hiển thị đầy đủ",
+    "api24/screenshots/error-end-clock-rollback.png": "Thông báo lỗi thật khi đồng hồ lùi",
+    "api24/screenshots/rotation-while-writer-locked.png": "Xoay khi UI đang kết thúc phiên và SQLite giữ khóa ghi"
+  }
+}

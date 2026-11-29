@@ -1,0 +1,51 @@
+{
+  "PP-VIS-01-interaction": {
+    "status": "PASS",
+    "evidence": "Full label, 77×48 dp, near-bottom tap activated QA position"
+  },
+  "instrumentation": {
+    "status": "PASS",
+    "evidence": {
+      "PASS": 52,
+      "FAIL": 0,
+      "SKIP": 0
+    }
+  },
+  "migration-apk": {
+    "status": "PASS",
+    "evidence": {
+      "legacy": {
+        "id": 1,
+        "parkingSpotId": 2,
+        "startedAt": null,
+        "endedAt": null,
+        "endReason": null,
+        "openSlot": 1
+      },
+      "photoSha256": "71d08d7029f44ac70a11a4a79695a75ad1cf83c81010df49c35b133532240830",
+      "gpsFixtureSeededOnV3": true,
+      "gpsRetained": true,
+      "firstInstallTimeRetained": true
+    }
+  },
+  "wall-clock": {
+    "status": "PASS",
+    "evidence": "AVD clock +25h then before startedAt; unknown elapsed, real end error and unchanged Room; restored clock"
+  },
+  "rotation-pending-end": {
+    "status": "PASS",
+    "evidence": {
+      "gestureToUnlockMs": 517,
+      "writerLockVerified": true,
+      "landscapeObservedWhileLocked": [
+        640,
+        320
+      ],
+      "transactionRequiredRetry": false
+    }
+  },
+  "legacy-visual": {
+    "status": "PASS",
+    "evidence": "Replayed the actual migrated QA row for framing and restored its complete Room state"
+  }
+}

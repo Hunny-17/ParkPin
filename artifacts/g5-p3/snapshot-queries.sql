@@ -1,0 +1,4 @@
+-- Generated SQL executed by Room
+SELECT p.*, s.id AS session_id, s.parkingSpotId AS session_parkingSpotId, s.startedAt AS session_startedAt, s.endedAt AS session_endedAt, s.endReason AS session_endReason, s.openSlot AS session_openSlot FROM parking_sessions s JOIN parking_spots p ON p.id = s.parkingSpotId WHERE s.openSlot = 1;
+
+SELECT p.*, s.id AS session_id, s.parkingSpotId AS session_parkingSpotId, s.startedAt AS session_startedAt, s.endedAt AS session_endedAt, s.endReason AS session_endReason, s.openSlot AS session_openSlot, COALESCE(t.sessionCount, 0) AS sessionCount FROM parking_spots p LEFT JOIN (SELECT parkingSpotId, MAX(id) AS latestId, COUNT(*) AS sessionCount FROM parking_sessions GROUP BY parkingSpotId) t ON t.parkingSpotId = p.id LEFT JOIN parking_sessions s ON s.id = t.latestId ORDER BY p.createdAt DESC, p.id DESC;

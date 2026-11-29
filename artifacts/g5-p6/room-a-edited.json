@@ -1,0 +1,31 @@
+{
+  "version": 4,
+  "spots": [
+    {
+      "id": 7,
+      "placeName": "G5P6_QA_A",
+      "floor": "",
+      "zone": "",
+      "columnLabel": "",
+      "note": "QA 123",
+      "active": 1,
+      "latitude": null,
+      "longitude": null,
+      "accuracyMeters": null,
+      "locationCapturedAt": null,
+      "photoPath": null,
+      "createdAt": 1795682824577,
+      "updatedAt": 1795683115954
+    }
+  ],
+  "sessions": [
+    {
+      "id": 1,
+      "parkingSpotId": 7,
+      "startedAt": 1795682824577,
+      "endedAt": null,
+      "endReason": null,
+      "openSlot": 1
+    }
+  ]
+}

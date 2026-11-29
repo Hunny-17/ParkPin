@@ -19,6 +19,7 @@ import com.tranquochuy.parkpin.ui.HistoryFragment;
 public class MainActivity extends AppCompatActivity {
     private static final String KEY_SELECTED_TAB = "selected_tab";
     private BottomNavigationView bottomNav;
+    private Class<? extends Fragment> requestedFragmentType;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,6 +48,8 @@ public class MainActivity extends AppCompatActivity {
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.fragment_container, new HomeFragment()).commitNow();
         }
+        Fragment restored = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+        if (restored != null) requestedFragmentType = restored.getClass();
         int selected = savedInstanceState == null ? R.id.nav_home
                 : savedInstanceState.getInt(KEY_SELECTED_TAB, R.id.nav_home);
         bottomNav.setSelectedItemId(selected);
@@ -70,8 +73,7 @@ public class MainActivity extends AppCompatActivity {
     /** Navigate to the existing manual form with an item id; no extra screen or branch. */
     public void editParking(long id) {
         bottomNav.getMenu().findItem(R.id.nav_save).setChecked(true);
-        getSupportFragmentManager().beginTransaction().setReorderingAllowed(true)
-                .replace(R.id.fragment_container, SaveParkingFragment.forEdit(id)).commit();
+        showFragment(SaveParkingFragment.forEdit(id));
     }
 
     private boolean showTab(@IdRes int id) {
@@ -81,11 +83,15 @@ public class MainActivity extends AppCompatActivity {
         else if (id == R.id.nav_history) target = new HistoryFragment();
         else return false;
 
-        Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
-        if (current != null && current.getClass().equals(target.getClass())) return true;
+        // A prior tab request may still be queued while the old fragment remains visible.
+        if (requestedFragmentType != target.getClass()) showFragment(target);
+        return true;
+    }
+
+    private void showFragment(Fragment target) {
         getSupportFragmentManager().beginTransaction().setReorderingAllowed(true)
                 .replace(R.id.fragment_container, target).commit();
-        return true;
+        requestedFragmentType = target.getClass();
     }
 
     @Override protected void onSaveInstanceState(Bundle outState) {

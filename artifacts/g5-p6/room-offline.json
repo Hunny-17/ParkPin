@@ -1,0 +1,55 @@
+{
+  "version": 4,
+  "spots": [
+    {
+      "id": 8,
+      "placeName": "G5P6_QA_B",
+      "floor": "",
+      "zone": "",
+      "columnLabel": "",
+      "note": "",
+      "active": 0,
+      "latitude": "REDACTED",
+      "longitude": "REDACTED",
+      "accuracyMeters": 11.473999977111816,
+      "locationCapturedAt": 1795930027142,
+      "photoPath": null,
+      "createdAt": 1795683212411,
+      "updatedAt": 1795930042174
+    },
+    {
+      "id": 9,
+      "placeName": "G5P6_QA_C",
+      "floor": "",
+      "zone": "",
+      "columnLabel": "",
+      "note": "",
+      "active": 1,
+      "latitude": null,
+      "longitude": null,
+      "accuracyMeters": null,
+      "locationCapturedAt": null,
+      "photoPath": null,
+      "createdAt": 1795930147469,
+      "updatedAt": 1795930147469
+    }
+  ],
+  "sessions": [
+    {
+      "id": 3,
+      "parkingSpotId": 8,
+      "startedAt": 1795683212411,
+      "endedAt": 1795683251522,
+      "endReason": "USER_ENDED",
+      "openSlot": null
+    },
+    {
+      "id": 4,
+      "parkingSpotId": 9,
+      "startedAt": 1795930147469,
+      "endedAt": null,
+      "endReason": null,
+      "openSlot": 1
+    }
+  ]
+}

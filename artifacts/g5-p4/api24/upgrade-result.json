@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "api": 24,
+  "serial": "emulator-5568",
+  "installInPlace": true,
+  "firstInstallTimePreserved": true,
+  "parkingSpotsUnchanged": true,
+  "privateJpegSha256": "71d08d7029f44ac70a11a4a79695a75ad1cf83c81010df49c35b133532240830",
+  "legacyStartUnknown": true,
+  "noSyntheticClosedHistory": true,
+  "persistedAfterRestart": true,
+  "legacySwitchPreservedUnknownStart": true,
+  "deletedSpotSessionsAndPhoto": true
+}

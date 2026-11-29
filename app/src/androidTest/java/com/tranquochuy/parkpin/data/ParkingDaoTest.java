@@ -72,7 +72,9 @@ public class ParkingDaoTest {
         assertTrue(dao.getHistory().isEmpty());
         dao.saveActive(spot("Older", 100));
         dao.saveActive(spot("Recent", 300));
-        dao.saveActive(spot("Middle", 200));
+        ParkingSpot middle = spot("Middle", 200);
+        middle.updatedAt = 400; // Activation happens after Recent even though the place is older.
+        dao.saveActive(middle);
         List<ParkingSpot> history = dao.getHistory();
         assertEquals(2, history.size());
         assertEquals("Older", history.get(1).placeName);
@@ -116,7 +118,7 @@ public class ParkingDaoTest {
     }
 
     /** Upgrades an on-disk v1 database created from the G2 table schema, without deleting rows. */
-    @Test public void migration1To2PreservesExistingParkingRecords() {
+    @Test public void migration1Through4PreservesExistingParkingRecords() {
         Context context = ApplicationProvider.getApplicationContext();
         String name = "parkpin-g3-migration-test.db";
         context.deleteDatabase(name);
@@ -135,7 +137,8 @@ public class ParkingDaoTest {
             legacy.close();
         }
         ParkPinDatabase migrated = Room.databaseBuilder(context, ParkPinDatabase.class, name)
-                .addMigrations(ParkPinDatabase.MIGRATION_1_2, ParkPinDatabase.MIGRATION_2_3)
+                .addMigrations(ParkPinDatabase.MIGRATION_1_2, ParkPinDatabase.MIGRATION_2_3,
+                        ParkPinDatabase.MIGRATION_3_4)
                 .allowMainThreadQueries().build(); // TEST-ONLY
         try {
             ParkingSpot active = migrated.parkingDao().getActive();

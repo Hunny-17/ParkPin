@@ -1,0 +1,14 @@
+{
+  "qa-v3-baseline": {
+    "sha256": "b1cd6395f39ba4109169dce1e282bab8ac39381a2908f302c304d8f8fa05afd0",
+    "bytes": 7863026
+  },
+  "p3-app-debug": {
+    "sha256": "e232c79e62eb0acd07459303c18c2a429b6fec23ba5f72597f2581c876d88979",
+    "bytes": 7872754
+  },
+  "p3-androidtest-debug": {
+    "sha256": "cd6e170d0502b4f707acd535cd11bb9adff0c7d04ffe889dd85a1a18b9bf0bcc",
+    "bytes": 423079
+  }
+}

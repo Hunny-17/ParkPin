@@ -1,0 +1,16 @@
+{
+  "model": "23021RAAEG",
+  "android": "15",
+  "api": 35,
+  "abi": "arm64-v8a",
+  "verifiedApkSha256": "8c915791fd91b467021680d2f479001d8b22c51851f054b708ed1625bdb01095",
+  "signatureMatchedExistingInstall": true,
+  "firstInstallTimePreserved": true,
+  "versionCode": 5,
+  "installInPlace": "PASS",
+  "launch": "PASS",
+  "roomVersionBefore": 3,
+  "roomVersionAfter": 4,
+  "initialParkingSpots": 0,
+  "physicalDeviceSerialAndTimestampsKeptLocal": true
+}

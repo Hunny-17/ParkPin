@@ -69,6 +69,38 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <LinearLayout
+                android:id="@+id/home_parking_session"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:padding="14dp"
+                android:orientation="vertical" android:background="@drawable/bg_parking_timer"
+                android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="ĐANG ĐỖ" android:textStyle="bold" android:textColor="#142438" />
+                <TextView android:id="@+id/home_session_duration"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="26sp" android:fontFamily="monospace" android:textStyle="bold"
+                    android:textColor="#142438" />
+                <TextView android:id="@+id/home_session_start"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="12sp" android:textColor="#142438" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_end_parking_session"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:minHeight="48dp"
+                    android:text="ĐÃ LẤY XE" android:textColor="#142438"
+                    app:backgroundTint="#42D65B" />
+            </LinearLayout>
+            <TextView android:id="@+id/home_lifecycle_notice"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:accessibilityLiveRegion="polite"
+                android:textColor="@color/pp_ink" android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_retry_parking_session"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Thử lại" android:visibility="gone" />
+
             <ImageView android:id="@+id/home_photo" android:layout_width="match_parent" android:layout_height="180dp" android:layout_marginTop="12dp" android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="Ảnh vị trí đỗ xe hiện tại"/>
             <TextView android:id="@+id/home_photo_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textSize="12sp" android:textColor="@color/pp_ink_muted" android:visibility="gone"/>
 

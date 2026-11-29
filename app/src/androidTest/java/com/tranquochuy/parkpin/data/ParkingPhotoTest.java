@@ -157,28 +157,27 @@ public class ParkingPhotoTest {
         } finally {db.close();context.deleteDatabase(name);}
     }
 
-    @Test public void migration2To3RetainsGpsAndAddsNullablePhoto() {
+    @Test public void migration2Through4RetainsGpsAndAddsNullablePhoto() {
         String name="g4-upgrade-test.db";context.deleteDatabase(name);
         SQLiteDatabase old=context.openOrCreateDatabase(name,Context.MODE_PRIVATE,null);
         old.execSQL("CREATE TABLE parking_spots (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,placeName TEXT NOT NULL,floor TEXT NOT NULL,zone TEXT NOT NULL,columnLabel TEXT NOT NULL,note TEXT NOT NULL,active INTEGER NOT NULL,createdAt INTEGER NOT NULL,updatedAt INTEGER NOT NULL,latitude REAL,longitude REAL,accuracyMeters REAL,locationCapturedAt INTEGER)");
         old.execSQL("CREATE INDEX index_parking_spots_active ON parking_spots(active)");
         old.execSQL("INSERT INTO parking_spots VALUES(42,'G3 preserved','B2','A','12','Keep',1,100,200,10.7,106.7,5,90)");
         old.setVersion(2);old.close();
-        // Resolve migration reflectively so the RED test reaches the real old DB.
+        ParkPinDatabase db = Room.databaseBuilder(context, ParkPinDatabase.class, name)
+                .addMigrations(ParkPinDatabase.MIGRATION_1_2, ParkPinDatabase.MIGRATION_2_3,
+                        ParkPinDatabase.MIGRATION_3_4)
+                .allowMainThreadQueries().build();
         try {
-            androidx.room.migration.Migration migration;
-            try {migration=(androidx.room.migration.Migration)ParkPinDatabase.class.getField("MIGRATION_2_3").get(null);}
-            catch(ReflectiveOperationException e){throw new AssertionError("Non-destructive migration 2->3 is missing",e);}
-            ParkPinDatabase db=Room.databaseBuilder(context,ParkPinDatabase.class,name).addMigrations(migration).allowMainThreadQueries().build();
-            try {
-                ParkingSpot saved=db.parkingDao().getActive();
-                assertEquals(42,saved.id);assertEquals("G3 preserved",saved.placeName);assertEquals("Keep",saved.note);
-                assertEquals(10.7,saved.latitude,.000001);assertEquals(106.7,saved.longitude,.000001);
-                assertEquals(100,saved.createdAt);assertEquals(200,saved.updatedAt);
-                assertNull(ParkingSpot.class.getField("photoPath").get(saved));
-                assertEquals(3,db.getOpenHelper().getReadableDatabase().getVersion());
-            } finally {db.close();}
-        } catch(ReflectiveOperationException e){throw new AssertionError(e);}
-        finally {context.deleteDatabase(name);}
+            ParkingSpot saved=db.parkingDao().getActive();
+            assertEquals(42,saved.id);assertEquals("G3 preserved",saved.placeName);assertEquals("Keep",saved.note);
+            assertEquals(10.7,saved.latitude,.000001);assertEquals(106.7,saved.longitude,.000001);
+            assertEquals(100,saved.createdAt);assertEquals(200,saved.updatedAt);
+            assertNull(saved.photoPath);
+            assertEquals(4,db.getOpenHelper().getReadableDatabase().getVersion());
+        } finally {
+            db.close();
+            context.deleteDatabase(name);
+        }
     }
 }
