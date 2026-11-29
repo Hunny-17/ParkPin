@@ -1,0 +1,17 @@
+Cold start
+Starting: Intent { cmp=com.tranquochuy.parkpin.u7p7qa/com.tranquochuy.parkpin.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tranquochuy.parkpin.u7p7qa/com.tranquochuy.parkpin.MainActivity
+TotalTime: 2069
+WaitTime: 2085
+Complete
+
+Warm return
+Starting: Intent { cmp=com.tranquochuy.parkpin.u7p7qa/com.tranquochuy.parkpin.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.tranquochuy.parkpin.u7p7qa/com.tranquochuy.parkpin.MainActivity
+WaitTime: 206
+Complete

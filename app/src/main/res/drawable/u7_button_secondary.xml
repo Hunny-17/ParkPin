@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:drawable="@drawable/u7_button_disabled" />
+    <item android:state_pressed="true">
+        <shape>
+            <solid android:color="@color/u7_white" />
+            <stroke android:width="@dimen/u7_outline" android:color="@color/u7_navy" />
+            <corners android:radius="@dimen/u7_control_corner" />
+        </shape>
+    </item>
+    <item>
+        <layer-list>
+            <item android:left="@dimen/u7_control_shadow" android:top="@dimen/u7_control_shadow">
+                <shape>
+                    <solid android:color="@color/u7_navy" />
+                    <corners android:radius="@dimen/u7_control_corner" />
+                </shape>
+            </item>
+            <item android:right="@dimen/u7_control_shadow" android:bottom="@dimen/u7_control_shadow">
+                <shape>
+                    <solid android:color="@color/u7_white" />
+                    <stroke android:width="@dimen/u7_outline" android:color="@color/u7_navy" />
+                    <corners android:radius="@dimen/u7_control_corner" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

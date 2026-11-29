@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="u7_touch_min">48dp</dimen>
+    <dimen name="u7_outline">2dp</dimen>
+    <dimen name="u7_card_outline">2.5dp</dimen>
+    <dimen name="u7_card_corner">17dp</dimen>
+    <dimen name="u7_control_corner">10dp</dimen>
+    <dimen name="u7_badge_corner">7dp</dimen>
+    <dimen name="u7_card_shadow_x">3dp</dimen>
+    <dimen name="u7_card_shadow_y">4dp</dimen>
+    <dimen name="u7_control_shadow">2dp</dimen>
+    <dimen name="u7_input_focus_outline">3dp</dimen>
+</resources>

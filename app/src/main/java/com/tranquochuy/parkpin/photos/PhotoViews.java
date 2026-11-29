@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
+import com.tranquochuy.parkpin.R;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.Objects;
@@ -31,15 +32,28 @@ public final class PhotoViews {
         clear(image);image.setTag(token);
         image.setVisibility(path==null?View.GONE:View.VISIBLE);
         image.setContentDescription(description);
-        if(path==null){status.setText("Chưa có ảnh");status.setVisibility(View.VISIBLE);return;}
-        status.setText("Đang tải ảnh...");status.setVisibility(View.VISIBLE);
+        if (path == null) {
+            status.setBackgroundResource(0);
+            status.setTextColor(status.getContext().getColor(R.color.u7_navy));
+            status.setText(R.string.u7_save_photo_empty);
+            status.setVisibility(View.VISIBLE);
+            return;
+        }
+        status.setBackgroundResource(R.drawable.u7_badge_loading);
+        status.setTextColor(status.getContext().getColor(R.color.u7_white));
+        status.setText(R.string.u7_feedback_photo_loading);
+        status.setVisibility(View.VISIBLE);
         Context app=image.getContext().getApplicationContext();
         IO.execute(()->{
             if(token.cancelled)return;
             Bitmap bitmap=PhotoStorage.read(app,path,edge);
             MAIN.post(()->{
                 if(token.cancelled||image.getTag()!=token){if(bitmap!=null)bitmap.recycle();return;}
-                if(bitmap==null){status.setText("Không tải được ảnh. Bạn có thể chọn lại khi chỉnh sửa.");}
+                if (bitmap == null) {
+                    status.setBackgroundResource(R.drawable.u7_badge_error);
+                    status.setTextColor(status.getContext().getColor(R.color.u7_navy));
+                    status.setText(R.string.u7_feedback_photo_error);
+                }
                 else {image.setImageBitmap(bitmap);image.setVisibility(View.VISIBLE);status.setVisibility(View.GONE);}
             });
         });

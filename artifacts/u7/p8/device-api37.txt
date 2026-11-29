@@ -1,0 +1,9 @@
+serial=emulator-5562
+api=37
+boot_completed=1
+avd=Medium_Phone
+release=17
+abi=x86_64
+display=Physical size: 1080x2400
+density=Physical density: 420
+font_scale=1.0

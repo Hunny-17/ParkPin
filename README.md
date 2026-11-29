@@ -1,6 +1,6 @@
 # ParkPin — Android Native
 
-Ứng dụng Android ghi nhớ nơi đỗ xe và theo dõi phiên đỗ. G1–G4 đã tích hợp vào `main`. G5 bổ sung vòng đời phiên đỗ và Room V4, đã nghiệm thu trên emulator và thiết bị thật. GPS và ảnh đều tùy chọn khi lưu vị trí.
+Ứng dụng Android ghi nhớ nơi đỗ xe và theo dõi phiên đỗ. G1–G5 đã tích hợp vào `main`. G5 bổ sung vòng đời phiên đỗ và Room V4. U7 áp dụng giao diện Android Native theo Design Master đã duyệt. GPS và ảnh đều tùy chọn khi lưu vị trí.
 
 ## Tech stack
 - Java 17 + XML + AndroidX AppCompat/Fragment
@@ -54,11 +54,17 @@ Wrapper scripts/JAR được lấy từ nguồn chính thức `gradle/gradle` ta
 - Lịch sử hiển thị số phiên và phiên gần nhất. Xóa vị trí sau xác nhận sẽ xóa các phiên liên quan và ảnh riêng của vị trí đó.
 - Nghiệm thu tích hợp gồm 10/10 nhóm kỹ thuật, 15/15 bước nghiệp vụ và 13/13 ca bắt buộc trên điện thoại thật. [Báo cáo tổng hợp G5](docs/G5_ACCEPTANCE.md)
 
+## U7 Tích hợp giao diện Android Native
+
+- Design System Bold Urban Cartoon dùng chung cho Splash, Home, Lưu xe, Lịch sử, thanh tab, dialog và phản hồi. Giao diện giữ các luồng Room V4, GPS, Maps, Photo Picker và vòng đời phiên đỗ.
+- P8 được Owner duyệt với PP-VIS-01 đạt ở 320 dp tại font scale 1.0 và 1.5. Hai Snackbar được kiểm tra lại sau sửa tint. P9 đạt 7/7 ca smoke trên điện thoại API 35.
+- Owner duyệt khác biệt status bar trên API 35 và ngoại lệ runtime API 24 **NOT_RUN** trong đợt QA U7. [Nghiệm thu U7](docs/U7_ACCEPTANCE.md) · [Ảnh và bằng chứng](artifacts/u7/)
+
 ## Trạng thái / tài liệu
 - [Roadmap MVP 14 ngày](docs/ROADMAP.md)
 - [Checklist nghiệm thu G1](docs/G1_ACCEPTANCE.md)
 - [Nghiệm thu G2](docs/G2_ACCEPTANCE.md): clean build PASS, JVM 1/1, instrumentation 5/5, CRUD 10/10 và hồi quy 6/6 trên Emulator ngày 23/11/2026. [Bằng chứng](artifacts/g2/). G2 đã merge ngày 23/11/2026.
 - [Nghiệm thu G3](docs/G3_ACCEPTANCE.md): GPS, nâng cấp Room v1→v2, Maps Intent và hồi quy G1/G2 trên bản sao AVD Medium_Phone riêng, không xóa dữ liệu AVD gốc.
-- [Bước tiếp theo trên roadmap](docs/ROADMAP.md) là U7, sau đó G6.
+- G6 là giai đoạn tiếp theo trên [Roadmap](docs/ROADMAP.md).
 
 **QA G1 ngày 23/11/2026:** Build sạch JDK 17 PASS; Emulator API 37.2 **9/9 PASS**; Visual và Crash/Regression PASS. Đã sửa lỗi Bottom Navigation cộng lặp keyboard insets. [`artifacts/g1/`](artifacts/g1/) có ảnh thật, build log và script ADB chạy lại. CI commit nghiệm thu và trạng thái Ready for Review được cập nhật trên [PR #1](https://github.com/Hunny-17/ParkPin/pull/1) sau push; chỉ merge khi CI HEAD mới SUCCESS.

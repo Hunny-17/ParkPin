@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.ParkPin.U7.History.Panel" parent="Widget.ParkPin.U7.LayeredCard">
+        <item name="android:padding">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingEnd">@dimen/u7_card_shadow_x</item>
+        <item name="android:paddingBottom">@dimen/u7_card_shadow_y</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.History.Action" parent="Widget.ParkPin.U7.Button.Secondary">
+        <item name="android:singleLine">false</item>
+        <item name="android:ellipsize">@null</item>
+        <item name="android:paddingStart">9dp</item>
+        <item name="android:paddingEnd">9dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">19dp</item>
+        <item name="iconPadding">6dp</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.History.MetaCell" parent="android:Widget">
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">7dp</item>
+        <item name="android:paddingEnd">7dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+    </style>
+
+    <string name="u7_history_title">LỊCH SỬ</string>
+    <string name="u7_history_heading">Những nơi bạn đã đỗ</string>
+    <string name="u7_history_intro">Xem lại và quản lý các vị trí bạn đã lưu trên máy.</string>
+    <string name="u7_history_count">%1$d VỊ TRÍ ĐÃ LƯU</string>
+    <string name="u7_history_count_loading">ĐANG TẢI…</string>
+    <string name="u7_history_count_error">KHÔNG TẢI ĐƯỢC</string>
+    <string name="u7_history_count_caption">Ghi nhớ hành trình của bạn.</string>
+    <string name="u7_history_count_loading_caption">Đang đọc dữ liệu trên thiết bị.</string>
+    <string name="u7_history_count_error_caption">Không thể đọc lịch sử đỗ xe.</string>
+    <string name="u7_history_list_title">Vị trí đã lưu</string>
+    <string name="u7_history_local">LƯU TRÊN MÁY</string>
+    <string name="u7_history_privacy">Dữ liệu chỉ lưu trên thiết bị</string>
+    <string name="u7_history_empty">Chưa có vị trí đỗ xe nào</string>
+    <string name="u7_history_empty_caption">Hãy mở Lưu xe để thêm vị trí đầu tiên.</string>
+    <string name="u7_history_empty_action">LƯU VỊ TRÍ</string>
+    <string name="u7_history_loading">Đang tải lịch sử…</string>
+    <string name="u7_history_loading_caption">Đang đọc vị trí đã lưu trên máy.</string>
+    <string name="u7_history_error">Không tải được lịch sử</string>
+    <string name="u7_history_error_caption">Không thể đọc dữ liệu trên thiết bị.</string>
+    <string name="u7_history_active">ĐANG ĐỖ</string>
+    <string name="u7_history_saved">ĐÃ LƯU</string>
+    <string name="u7_history_floor">TẦNG</string>
+    <string name="u7_history_zone">KHU VỰC</string>
+    <string name="u7_history_column">CỘT / Ô</string>
+    <string name="u7_history_photo">ẢNH CHỖ ĐỖ</string>
+    <string name="u7_history_photo_description">Ảnh chỗ đỗ xe tại %1$s</string>
+    <string name="u7_history_activate">ĐẶT HIỆN TẠI</string>
+    <string name="u7_history_directions">CHỈ ĐƯỜNG ĐẾN ĐÂY</string>
+    <string name="u7_history_edit">Sửa</string>
+    <string name="u7_history_delete">Xóa</string>
+    <string name="u7_history_session_open">PHIÊN ĐANG ĐỖ</string>
+    <string name="u7_history_session_latest">PHIÊN GẦN NHẤT</string>
+    <string name="u7_history_session_legacy">DỮ LIỆU TRƯỚC G5</string>
+    <string name="u7_history_session_count">%1$d phiên</string>
+    <string name="u7_history_session_no_record">Dữ liệu cũ chưa ghi phiên.</string>
+    <string name="u7_history_session_dates">Bắt đầu: %1$s\nKết thúc: %2$s</string>
+    <string name="u7_history_session_legacy_start">Không rõ (dữ liệu cũ)</string>
+    <string name="u7_history_session_no_end">Chưa kết thúc</string>
+    <string name="u7_history_session_unknown_duration">Chưa rõ thời lượng</string>
+    <string name="u7_history_session_reason">Lý do: %1$s</string>
+    <string name="u7_history_session_switched">Chuyển phiên</string>
+    <string name="u7_history_session_collected">Đã lấy xe</string>
+    <string name="u7_history_session_unknown_reason">Không rõ</string>
+</resources>

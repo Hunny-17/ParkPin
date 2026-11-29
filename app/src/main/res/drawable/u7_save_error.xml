@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/u7_white" />
+    <stroke android:width="@dimen/u7_outline" android:color="@color/u7_error_red" />
+    <corners android:radius="@dimen/u7_control_corner" />
+</shape>

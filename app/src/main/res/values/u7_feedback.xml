@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="u7_dialog_delete_title">Xóa vị trí đỗ xe?</string>
+    <string name="u7_dialog_delete_message">Vị trí, ảnh và toàn bộ lịch sử phiên đỗ liên quan sẽ bị xóa khỏi thiết bị. Không thể hoàn tác.</string>
+    <string name="u7_dialog_end_title">Kết thúc phiên đỗ?</string>
+    <string name="u7_dialog_end_message">Xác nhận bạn đã lấy xe. Vị trí, GPS, ảnh và lịch sử phiên vẫn được lưu.</string>
+    <string name="u7_dialog_switch_title">Bắt đầu phiên đỗ mới?</string>
+    <string name="u7_dialog_switch_message">Phiên tại %1$s sẽ kết thúc. Phiên mới bắt đầu tại vị trí đã chọn. Lịch sử phiên cũ vẫn được lưu.</string>
+    <string name="u7_dialog_cancel">Hủy</string>
+    <string name="u7_dialog_delete">Xóa</string>
+    <string name="u7_dialog_end">Đã lấy xe</string>
+    <string name="u7_dialog_switch">Bắt đầu phiên</string>
+    <string name="u7_feedback_dismiss">Đóng</string>
+    <string name="u7_feedback_activated">Đã đặt vị trí hiện tại</string>
+    <string name="u7_feedback_deleted">Đã xóa vị trí</string>
+    <string name="u7_feedback_saved">Đã lưu vị trí đỗ xe</string>
+    <string name="u7_feedback_updated">Đã cập nhật vị trí</string>
+    <string name="u7_feedback_no_spot">Chưa có vị trí đỗ xe để tìm.</string>
+    <string name="u7_feedback_no_gps">Điểm đỗ chưa có GPS. Hãy chỉnh sửa vị trí và nhấn LẤY GPS.</string>
+    <string name="u7_feedback_no_maps">Không tìm thấy ứng dụng bản đồ. Dữ liệu đỗ xe vẫn được giữ nguyên.</string>
+    <string name="u7_feedback_history_maps">Không có ứng dụng bản đồ để mở vị trí này.</string>
+    <string name="u7_feedback_picker">Không mở được trình chọn ảnh. Bạn vẫn có thể lưu thủ công.</string>
+    <string name="u7_feedback_missing">Vị trí không còn tồn tại.</string>
+    <string name="u7_feedback_data_error">Không thể hoàn tất thao tác. Hãy thử lại.</string>
+    <string name="u7_feedback_photo_loading">Đang tải ảnh…</string>
+    <string name="u7_feedback_photo_error">Không tải được ảnh. Bạn có thể chọn lại khi chỉnh sửa.</string>
+</resources>

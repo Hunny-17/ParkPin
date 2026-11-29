@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="u7_loading_city_deep_green">#056044</color>
+    <color name="u7_loading_city_sand">#D9CBB4</color>
+
+    <string name="u7_loading_wordmark">ParkPin.</string>
+    <string name="u7_loading_tagline">Đỗ xe. Ghim lại. An tâm đi.</string>
+    <string name="u7_loading_status">Đang chuẩn bị ParkPin</string>
+</resources>

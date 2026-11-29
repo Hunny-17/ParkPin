@@ -1,0 +1,1 @@
+PASS: Google Maps resumed after tapping Tìm xe on saved GPS QA position. Real coordinates omitted.

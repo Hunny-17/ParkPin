@@ -1,33 +1,321 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@color/pp_bg" android:fillViewport="true"
-    android:scrollbars="none" tools:context=".MainActivity">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:padding="22dp" android:orientation="vertical">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="LỊCH SỬ" android:letterSpacing="0.18"
-            android:textColor="@color/pp_green" android:textSize="11sp" android:textStyle="bold"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:text="Những nơi bạn đã đỗ"
-            android:textColor="@color/pp_ink" android:textSize="25sp" android:textStyle="bold"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="7dp" android:text="Xem lại và quản lý các vị trí bạn đã lưu trên máy."
-            android:textColor="@color/pp_ink_muted" android:textSize="13sp"/>
-        <TextView android:id="@+id/history_count" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:layout_marginTop="21dp"
-            android:background="@drawable/bg_tag" android:paddingStart="12dp"
-            android:paddingEnd="12dp" android:paddingTop="8dp"
-            android:paddingBottom="8dp" android:text="ĐANG TẢI..."
-            android:textColor="@color/pp_green_dark" android:textSize="11sp" android:textStyle="bold"/>
-        <TextView android:id="@+id/history_empty" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="24dp"
-            android:text="Chưa có vị trí đỗ xe nào. Hãy mở Lưu xe để thêm vị trí đầu tiên."
-            android:visibility="gone" android:textSize="14sp"
-            android:textColor="@color/pp_ink_muted"/>
-        <LinearLayout android:id="@+id/history_list" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="16dp"
-            android:orientation="vertical"/>
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/u7_white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.ParkPin.U7.Badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/u7_history_label"
+                    android:text="@string/u7_history_title"
+                    android:textColor="@color/u7_white" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/u7_history_heading"
+                    android:textAppearance="@style/TextAppearance.ParkPin.U7.Heading" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="@string/u7_history_intro"
+                    android:textAppearance="@style/TextAppearance.ParkPin.U7.Body" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_marginStart="9dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/u7_logo" />
+        </LinearLayout>
+
+        <FrameLayout
+            style="@style/Widget.ParkPin.U7.History.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ParkPin.U7.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/u7_royal_purple">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        style="@style/Widget.ParkPin.U7.IconContainer"
+                        android:layout_width="43dp"
+                        android:layout_height="43dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/u7_ic_history" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/history_count"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:accessibilityLiveRegion="polite"
+                            android:text="@string/u7_history_count_loading"
+                            android:textAppearance="@style/TextAppearance.ParkPin.U7.Section"
+                            android:textColor="@color/u7_white"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:id="@+id/history_count_caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/u7_history_count_loading_caption"
+                            android:textAppearance="@style/TextAppearance.ParkPin.U7.Caption"
+                            android:textColor="@color/u7_white" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/history_loading_panel"
+            style="@style/Widget.ParkPin.U7.History.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ParkPin.U7.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/u7_royal_purple">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:gravity="center_horizontal">
+                    <ImageView
+                        style="@style/Widget.ParkPin.U7.IconContainer"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/u7_ic_history" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="@string/u7_history_loading"
+                        android:textAppearance="@style/TextAppearance.ParkPin.U7.Section"
+                        android:textColor="@color/u7_white" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:text="@string/u7_history_loading_caption"
+                        android:textAppearance="@style/TextAppearance.ParkPin.U7.Body"
+                        android:textColor="@color/u7_white" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/history_error_panel"
+            style="@style/Widget.ParkPin.U7.History.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ParkPin.U7.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/u7_urban_orange">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:gravity="center_horizontal">
+                    <ImageView
+                        style="@style/Widget.ParkPin.U7.IconContainer"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/u7_ic_info" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="@string/u7_history_error"
+                        android:textAppearance="@style/TextAppearance.ParkPin.U7.Section"
+                        android:textColor="@color/u7_navy" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:text="@string/u7_history_error_caption"
+                        android:textAppearance="@style/TextAppearance.ParkPin.U7.Body"
+                        android:textColor="@color/u7_navy" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/history_empty_panel"
+            style="@style/Widget.ParkPin.U7.History.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ParkPin.U7.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/u7_traffic_yellow">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:gravity="center_horizontal">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/u7_history_empty_art" />
+
+                    <TextView
+                        android:id="@+id/history_empty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="@string/u7_history_empty"
+                        android:textAppearance="@style/TextAppearance.ParkPin.U7.Section"
+                        android:textSize="19sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="@string/u7_history_empty_caption"
+                        android:textAppearance="@style/TextAppearance.ParkPin.U7.Body" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/history_empty_save"
+                        style="@style/Widget.ParkPin.U7.History.Action"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/u7_button_primary"
+                        android:text="@string/u7_history_empty_action"
+                        app:icon="@drawable/u7_ic_plus" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/history_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/u7_history_list_title"
+                    android:textAppearance="@style/TextAppearance.ParkPin.U7.Section" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:drawableStart="@drawable/u7_history_lock"
+                    android:drawablePadding="4dp"
+                    android:text="@string/u7_history_local"
+                    android:textAppearance="@style/TextAppearance.ParkPin.U7.Caption"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/history_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:drawableStart="@drawable/u7_history_lock"
+            android:drawablePadding="5dp"
+            android:gravity="center"
+            android:text="@string/u7_history_privacy"
+            android:textAppearance="@style/TextAppearance.ParkPin.U7.Caption"
+            android:textStyle="bold" />
     </LinearLayout>
 </ScrollView>

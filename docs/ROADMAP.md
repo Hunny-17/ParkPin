@@ -16,7 +16,7 @@ Các mốc ngày của MVP được giữ để tham chiếu. Trạng thái nghi
 | `v0.5.0` | Ngày 11–12 | Photo Picker, ảnh điểm đỗ, trạng thái rỗng/lỗi | G4 đã merge qua PR #4. [Nghiệm thu G4](G4_ACCEPTANCE.md) |
 | QA phát hành G1–G4 | Ngày 13–14 | Kiểm thử hồi quy, sửa lỗi, tài liệu và APK debug đã xác minh | [Nghiệm thu phát hành](RELEASE_QA.md) đã PASS, gồm 18/18 ca trên điện thoại thật |
 | G5 | Sau MVP | Vòng đời phiên đỗ, Room V4, timer, kết thúc và chuyển phiên | [Nghiệm thu G5](G5_ACCEPTANCE.md) gồm kỹ thuật 10/10, E2E 15/15, điện thoại thật 13/13 ca bắt buộc |
-| U7 | Tiếp theo | Tích hợp UI theo Design Master và Visual QA | Chưa triển khai |
+| U7 | Sau G5 | Tích hợp UI Android Native theo Design Master | [Nghiệm thu U7](U7_ACCEPTANCE.md): P8 PASS có ngoại lệ, P9 PASS 7/7 trên API 35 |
 | G6 | Sau U7 | Xác nhận phạm vi nghiệp vụ trước khi triển khai | Chưa triển khai |
 
 ## Điều kiện nghiệm thu từng giai đoạn
@@ -56,4 +56,6 @@ Không thêm đăng nhập, Firebase, AI, bản đồ nhúng, hệ thống đặ
 ## Mốc tích hợp
 G1–G4 đã merge vào `main` qua PR #1–#4. Bản nghiệm thu phát hành G1–G4 được ghi tại `be97cc2`. G5 kế thừa baseline thiết kế khóa tại `364ae23` và bổ sung Room V4 cùng vòng đời phiên đỗ. [Nghiệm thu G5](G5_ACCEPTANCE.md)
 
-Thứ tự tiếp theo là **U7 → G6**. Các chuẩn thiết kế U0–U6 và G5-P1 được giữ tại [Design Master](design/README.md).
+U7 tích hợp Design System, Splash, Home, Lưu xe, Lịch sử, thanh tab và trạng thái phản hồi lên baseline G5 `8b1a8f0`. Các chuẩn thiết kế U0–U6 và G5-P1 được giữ tại [Design Master](design/README.md). [Báo cáo tổng hợp U7](U7_ACCEPTANCE.md)
+
+**G6** là mốc tiếp theo. Phạm vi sẽ được xác nhận trước khi triển khai.

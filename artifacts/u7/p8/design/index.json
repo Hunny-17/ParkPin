@@ -1,0 +1,194 @@
+{
+  "browser": "Chrome/157.0.8103.81",
+  "sources": [
+    {
+      "master": "u0",
+      "path": "docs/design/u0/ParkPin-U0-Bold-Urban-V1.3.html",
+      "state": "u0-splash",
+      "file": "u0-splash.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 13118
+    },
+    {
+      "master": "u0",
+      "path": "docs/design/u0/ParkPin-U0-Bold-Urban-V1.3.html",
+      "state": "u0-loading",
+      "file": "u0-loading.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 29737
+    },
+    {
+      "master": "u1",
+      "path": "docs/design/u1/ParkPin-U1-Bold-Urban-V1.2.html",
+      "state": "u1-empty",
+      "file": "u1-empty.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 51709
+    },
+    {
+      "master": "u1",
+      "path": "docs/design/u1/ParkPin-U1-Bold-Urban-V1.2.html",
+      "state": "u1-gps-photo",
+      "file": "u1-gps-photo.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 52386
+    },
+    {
+      "master": "u1",
+      "path": "docs/design/u1/ParkPin-U1-Bold-Urban-V1.2.html",
+      "state": "u1-error",
+      "file": "u1-error.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 51855
+    },
+    {
+      "master": "u2",
+      "path": "docs/design/u2/ParkPin-U2-Bold-Urban-V1.html",
+      "state": "u2-form",
+      "file": "u2-form.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 40633
+    },
+    {
+      "master": "u2",
+      "path": "docs/design/u2/ParkPin-U2-Bold-Urban-V1.html",
+      "state": "u2-validation",
+      "file": "u2-validation.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 41630
+    },
+    {
+      "master": "u2",
+      "path": "docs/design/u2/ParkPin-U2-Bold-Urban-V1.html",
+      "state": "u2-gps-denied",
+      "file": "u2-gps-denied.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 41086
+    },
+    {
+      "master": "u2",
+      "path": "docs/design/u2/ParkPin-U2-Bold-Urban-V1.html",
+      "state": "u2-photo-ready",
+      "file": "u2-photo-ready.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 33834
+    },
+    {
+      "master": "u3",
+      "path": "docs/design/u3/ParkPin-U3-Bold-Urban-V1.html",
+      "state": "u3-history",
+      "file": "u3-history.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 43209
+    },
+    {
+      "master": "u3",
+      "path": "docs/design/u3/ParkPin-U3-Bold-Urban-V1.html",
+      "state": "u3-empty",
+      "file": "u3-empty.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 39602
+    },
+    {
+      "master": "u3",
+      "path": "docs/design/u3/ParkPin-U3-Bold-Urban-V1.html",
+      "state": "u3-long",
+      "file": "u3-long.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 39842
+    },
+    {
+      "master": "u3",
+      "path": "docs/design/u3/ParkPin-U3-Bold-Urban-V1.html",
+      "state": "u3-error",
+      "file": "u3-error.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 33735
+    },
+    {
+      "master": "u4",
+      "path": "docs/design/u4/ParkPin-U4-Bold-Urban-V1.html",
+      "state": "u4-tabs",
+      "file": "u4-tabs.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 43590
+    },
+    {
+      "master": "u5",
+      "path": "docs/design/u5/ParkPin-U5-Bold-Urban-V1.html",
+      "state": "u5-states",
+      "file": "u5-states.png",
+      "width": 1260,
+      "height": 1147,
+      "bytes": 110347
+    },
+    {
+      "master": "u6",
+      "path": "docs/design/u6/ParkPin-U6-Bold-Urban-V1.html",
+      "state": "u6-delete",
+      "file": "u6-delete.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 41762
+    },
+    {
+      "master": "u6",
+      "path": "docs/design/u6/ParkPin-U6-Bold-Urban-V1.html",
+      "state": "u6-activated",
+      "file": "u6-activated.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 44629
+    },
+    {
+      "master": "u6",
+      "path": "docs/design/u6/ParkPin-U6-Bold-Urban-V1.html",
+      "state": "u6-deleted",
+      "file": "u6-deleted.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 44740
+    },
+    {
+      "master": "g5",
+      "path": "docs/design/g5/ParkPin-G5-P1-Lifecycle-V1.html",
+      "state": "g5-active",
+      "file": "g5-active.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 40812
+    },
+    {
+      "master": "g5",
+      "path": "docs/design/g5/ParkPin-G5-P1-Lifecycle-V1.html",
+      "state": "g5-legacy",
+      "file": "g5-legacy.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 41200
+    },
+    {
+      "master": "g5",
+      "path": "docs/design/g5/ParkPin-G5-P1-Lifecycle-V1.html",
+      "state": "g5-ended",
+      "file": "g5-ended.png",
+      "width": 390,
+      "height": 820,
+      "bytes": 47399
+    }
+  ]
+}

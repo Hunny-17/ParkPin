@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="135dp"
+    android:viewportWidth="320" android:viewportHeight="135">
+    <path android:fillColor="@color/u7_brand_green" android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3" android:pathData="M0,0 H320 V135 H0 Z" />
+    <path android:fillColor="@color/u7_loading_city_deep_green" android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3" android:strokeLineJoin="round"
+        android:pathData="M0,62 V35 H30 V19 H75 V62 M76,62 V9 H115 V62 M238,62 V24 H275 V62 M276,62 V12 H320 V62" />
+    <path android:fillColor="@color/u7_loading_city_sand" android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3" android:strokeLineJoin="round" android:pathData="M0,64 H320 V135 H0 Z" />
+    <path android:strokeColor="@color/u7_navy" android:strokeWidth="4"
+        android:pathData="M62,65 l-26,70 M159,65 v70 M257,65 l26,70" />
+    <path android:strokeColor="@color/u7_navy" android:strokeWidth="5" android:pathData="M31,75 V24" />
+    <path android:fillColor="@color/u7_urban_blue" android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3"
+        android:pathData="M18,8 H44 A5,5 0,0 1,49 13 V40 A5,5 0,0 1,44 45 H18 A5,5 0,0 1,13 40 V13 A5,5 0,0 1,18 8 Z" />
+    <path android:strokeColor="@color/u7_white" android:strokeWidth="4"
+        android:strokeLineJoin="round" android:pathData="M25,35 V17 h8 q8,0 8,6 t-8,6 h-8" />
+    <path android:fillColor="@color/u7_traffic_yellow" android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3" android:strokeLineJoin="round"
+        android:pathData="M160,75 s-23,-19 -23,-34 a23,23 0,1 1,46 0 c0,15 -23,34 -23,34 Z" />
+    <path android:fillColor="@color/u7_navy" android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3" android:pathData="M160,32 a9,9 0,1 1,0 18 a9,9 0,1 1,0 -18 Z" />
+    <path android:fillColor="@color/u7_urban_orange" android:strokeColor="@color/u7_navy"
+        android:strokeWidth="3" android:strokeLineJoin="round" android:pathData="M265,112 h26 l-13,-29 Z" />
+</vector>

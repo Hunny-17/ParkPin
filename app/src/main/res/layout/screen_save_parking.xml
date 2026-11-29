@@ -1,63 +1,519 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@color/pp_bg" android:fillViewport="true" android:scrollbars="none"
-    tools:context=".MainActivity" tools:ignore="HardcodedText">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:padding="22dp" android:orientation="vertical">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LƯU VỊ TRÍ" android:letterSpacing="0.18" android:textColor="@color/pp_green" android:textSize="11sp" android:textStyle="bold"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Xe bạn đang đỗ ở đâu?" android:textColor="@color/pp_ink" android:textSize="25sp" android:textStyle="bold"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="Lưu vài chi tiết để dễ tìm lại xe sau này." android:textSize="13sp" android:textColor="@color/pp_ink_muted" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/u7_white"
+    android:fillViewport="true">
 
-        <com.google.android.material.card.MaterialCardView style="@style/ParkPinCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="17dp" android:gravity="center_vertical">
-                <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_logo_soft">
-                    <ImageView android:layout_width="25dp" android:layout_height="25dp" android:layout_gravity="center" android:src="@drawable/ic_location" app:tint="@color/pp_green" android:contentDescription="GPS" />
-                </FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="13dp" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tọa độ GPS hiện tại" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/pp_ink" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:id="@+id/gps_status" android:text="Chưa lấy GPS · Có thể lưu thủ công" android:textSize="12sp" android:textColor="@color/pp_ink_muted" />
-                </LinearLayout>
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_capture_gps"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:minWidth="84dp" android:minHeight="48dp"
-                    android:layout_marginStart="6dp" android:text="LẤY GPS" android:textSize="10sp"
-                    android:contentDescription="Lấy tọa độ GPS khi người dùng yêu cầu" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/save_screen_label"
+                    style="@style/Widget.ParkPin.U7.Badge.Success"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/u7_save_title" />
+
+                <TextView
+                    android:id="@+id/save_screen_heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/u7_save_heading"
+                    android:textAppearance="@style/TextAppearance.ParkPin.U7.Heading" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/u7_save_intro"
+                    android:textAppearance="@style/TextAppearance.ParkPin.U7.Body" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
 
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="Thông tin bãi đỗ" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/pp_ink"/>
-        <com.google.android.material.textfield.TextInputLayout android:id="@+id/layout_place_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:hint="Tên bãi đỗ / địa điểm" style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
-            <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/input_place_name" android:inputType="textCapSentences"/>
-        </com.google.android.material.textfield.TextInputLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
-            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:hint="Tầng">
-                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/input_floor" android:inputType="textCapCharacters" />
-            </com.google.android.material.textfield.TextInputLayout>
-            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:hint="Khu vực">
-                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/input_zone" android:inputType="textCapCharacters" />
-            </com.google.android.material.textfield.TextInputLayout>
+            <ImageView
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:layout_marginStart="10dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/u7_logo" />
         </LinearLayout>
-        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Cột / ô đỗ">
-            <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/input_column" android:inputType="text"/>
-        </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Ghi chú thêm">
-            <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:minLines="2" android:gravity="top" android:id="@+id/input_note" android:inputType="textMultiLine"/>
-        </com.google.android.material.textfield.TextInputLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="Ảnh chỗ đỗ xe" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/pp_ink"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:padding="12dp" android:background="@drawable/bg_photo_placeholder" android:orientation="vertical">
-            <ImageView android:id="@+id/photo_preview" android:layout_width="match_parent" android:layout_height="180dp" android:scaleType="fitCenter" android:contentDescription="Ảnh chỗ đỗ xe đã chọn" android:visibility="gone"/>
-            <TextView android:id="@+id/photo_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="12dp" android:text="Chưa có ảnh" android:textColor="@color/pp_ink_muted" android:textSize="12sp" android:accessibilityLiveRegion="polite"/>
-            <TextView android:id="@+id/photo_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="@color/pp_ink" android:textSize="12sp" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
-            <com.google.android.material.button.MaterialButton android:id="@+id/btn_pick_photo" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="CHỌN ẢNH" android:contentDescription="Chọn ảnh chỗ đỗ xe từ trình chọn ảnh hệ thống"/>
-            <com.google.android.material.button.MaterialButton android:id="@+id/btn_remove_photo" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="BỎ ẢNH" android:visibility="gone"/>
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="4dp" android:text="Ảnh tùy chọn · Lưu riêng trên thiết bị" android:textColor="@color/pp_ink_muted" android:textSize="11sp"/>
-        </LinearLayout>
-        <com.google.android.material.button.MaterialButton style="@style/ParkPinActionButton" android:id="@+id/btn_save_parking" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="24dp" android:text="LƯU VỊ TRÍ" android:contentDescription="Lưu vị trí đỗ xe trên thiết bị"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:id="@+id/save_status" android:text="Dữ liệu chỉ lưu trên thiết bị · Không cần mạng" android:textSize="11sp" android:textColor="@color/pp_ink_muted"/>
+
+        <FrameLayout
+            style="@style/Widget.ParkPin.U7.Save.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ParkPin.U7.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/u7_urban_blue">
+
+                <LinearLayout
+                    style="@style/Widget.ParkPin.U7.Save.PanelContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            style="@style/Widget.ParkPin.U7.IconContainer"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/u7_ic_gps" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="9dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/u7_save_gps_heading"
+                                android:textAppearance="@style/TextAppearance.ParkPin.U7.Section"
+                                android:textColor="@color/u7_white" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/u7_save_gps_optional"
+                                android:textAppearance="@style/TextAppearance.ParkPin.U7.Label"
+                                android:textColor="@color/u7_white" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/Widget.ParkPin.U7.Save.Status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/save_gps_dot"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:background="@drawable/u7_save_gps_dot"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/gps_status"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:accessibilityLiveRegion="polite"
+                            android:text="@string/u7_save_gps_empty"
+                            android:textAppearance="@style/TextAppearance.ParkPin.U7.Label" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_capture_gps"
+                        style="@style/Widget.ParkPin.U7.Save.Action"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/u7_save_gps_capture"
+                        app:icon="@drawable/u7_ic_gps" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <FrameLayout
+            style="@style/Widget.ParkPin.U7.Save.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ParkPin.U7.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/u7_traffic_yellow">
+
+                <LinearLayout
+                    style="@style/Widget.ParkPin.U7.Save.PanelContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/Widget.ParkPin.U7.Save.Step"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/u7_save_details_step"
+                            android:textColor="@color/u7_traffic_yellow" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="9dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/u7_save_details_heading"
+                                android:textAppearance="@style/TextAppearance.ParkPin.U7.Section" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/u7_save_details_caption"
+                                android:textAppearance="@style/TextAppearance.ParkPin.U7.Caption" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/Widget.ParkPin.U7.Save.FieldLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/input_place_name"
+                        android:text="@string/u7_save_place" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/layout_place_name"
+                        style="@style/Widget.ParkPin.U7.Save.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:errorEnabled="true">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/input_place_name"
+                            style="@style/Widget.ParkPin.U7.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/u7_save_place_hint"
+                            android:inputType="textCapSentences" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Widget.ParkPin.U7.Save.FieldLabel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:labelFor="@id/input_floor"
+                                android:text="@string/u7_save_floor" />
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/Widget.ParkPin.U7.Save.Input"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/input_floor"
+                                    style="@style/Widget.ParkPin.U7.TextInputEditText"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:hint="@string/u7_save_floor_hint"
+                                    android:inputType="textCapCharacters" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Widget.ParkPin.U7.Save.FieldLabel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:labelFor="@id/input_zone"
+                                android:text="@string/u7_save_zone" />
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/Widget.ParkPin.U7.Save.Input"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/input_zone"
+                                    style="@style/Widget.ParkPin.U7.TextInputEditText"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:hint="@string/u7_save_zone_hint"
+                                    android:inputType="textCapCharacters" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/Widget.ParkPin.U7.Save.FieldLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/input_column"
+                        android:text="@string/u7_save_column" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.ParkPin.U7.Save.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/input_column"
+                            style="@style/Widget.ParkPin.U7.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/u7_save_column_hint"
+                            android:inputType="text" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        style="@style/Widget.ParkPin.U7.Save.FieldLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/input_note"
+                        android:text="@string/u7_save_note" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.ParkPin.U7.Save.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/input_note"
+                            style="@style/Widget.ParkPin.U7.TextInputEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top"
+                            android:hint="@string/u7_save_note_hint"
+                            android:inputType="textMultiLine"
+                            android:minLines="2" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <FrameLayout
+            style="@style/Widget.ParkPin.U7.Save.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ParkPin.U7.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/u7_urban_orange">
+
+                <LinearLayout
+                    style="@style/Widget.ParkPin.U7.Save.PanelContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/Widget.ParkPin.U7.Save.Step"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/u7_save_photo_step"
+                            android:textColor="@color/u7_urban_orange" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="9dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/u7_save_photo_heading"
+                                android:textAppearance="@style/TextAppearance.ParkPin.U7.Section" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/u7_save_photo_caption"
+                                android:textAppearance="@style/TextAppearance.ParkPin.U7.Caption" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/save_photo_box"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/u7_save_photo_box"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <ImageView
+                            android:id="@+id/save_photo_empty_icon"
+                            style="@style/Widget.ParkPin.U7.IconContainer"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:layout_marginBottom="6dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/u7_ic_camera" />
+
+                        <ImageView
+                            android:id="@+id/photo_preview"
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:contentDescription="@string/u7_save_photo_description"
+                            android:scaleType="fitCenter"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/photo_status"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:accessibilityLiveRegion="polite"
+                            android:gravity="center"
+                            android:text="@string/u7_save_photo_empty"
+                            android:textAppearance="@style/TextAppearance.ParkPin.U7.Label" />
+
+                        <TextView
+                            android:id="@+id/save_photo_hint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:gravity="center"
+                            android:text="@string/u7_save_photo_hint"
+                            android:textAppearance="@style/TextAppearance.ParkPin.U7.Caption" />
+
+                        <TextView
+                            android:id="@+id/save_photo_pending"
+                            style="@style/Widget.ParkPin.U7.Badge.Loading"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:accessibilityLiveRegion="polite"
+                            android:gravity="center"
+                            android:text="@string/u7_save_photo_pending"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/photo_error"
+                        style="@style/Widget.ParkPin.U7.Save.Status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:background="@drawable/u7_save_error"
+                        android:textColor="@color/u7_input_error_text"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_pick_photo"
+                            style="@style/Widget.ParkPin.U7.Save.Action"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/u7_save_photo_pick"
+                            app:icon="@drawable/u7_ic_camera" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_remove_photo"
+                            style="@style/Widget.ParkPin.U7.Button.Secondary"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:singleLine="false"
+                            android:text="@string/u7_save_photo_remove"
+                            android:textColor="@color/u7_input_error_text"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:gravity="center"
+                        android:text="@string/u7_save_photo_privacy"
+                        android:textAppearance="@style/TextAppearance.ParkPin.U7.Caption" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save_parking"
+            style="@style/Widget.ParkPin.U7.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="54dp"
+            android:singleLine="false"
+            android:text="@string/u7_save_title"
+            app:icon="@drawable/u7_ic_check"
+            app:iconGravity="textStart"
+            app:iconSize="23dp" />
+
+        <TextView
+            android:id="@+id/save_status"
+            style="@style/Widget.ParkPin.U7.Save.Status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:accessibilityLiveRegion="polite"
+            android:background="@null"
+            android:gravity="center"
+            android:text="@string/u7_save_privacy" />
     </LinearLayout>
 </ScrollView>

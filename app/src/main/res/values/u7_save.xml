@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.ParkPin.U7.Save.Panel" parent="Widget.ParkPin.U7.LayeredCard">
+        <item name="android:padding">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingEnd">@dimen/u7_card_shadow_x</item>
+        <item name="android:paddingBottom">@dimen/u7_card_shadow_y</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Save.PanelContent" parent="android:Widget">
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">13dp</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Save.Step" parent="Widget.ParkPin.U7.Badge">
+        <item name="android:background">@drawable/u7_save_step</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">30dp</item>
+        <item name="android:minHeight">30dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Save.Status" parent="Widget.ParkPin.U7.Badge">
+        <item name="android:background">@drawable/u7_save_status</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Save.Action" parent="Widget.ParkPin.U7.Button">
+        <item name="android:background">@drawable/u7_save_action</item>
+        <item name="android:paddingStart">9dp</item>
+        <item name="android:paddingEnd">9dp</item>
+        <item name="android:singleLine">false</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">20dp</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Save.FieldLabel" parent="android:Widget.TextView">
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.ParkPin.U7.Label</item>
+    </style>
+
+    <style name="Widget.ParkPin.U7.Save.Input" parent="Widget.ParkPin.U7.TextInput">
+        <item name="hintEnabled">false</item>
+        <item name="errorIconDrawable">@null</item>
+        <item name="boxStrokeErrorColor">@color/u7_error_red</item>
+    </style>
+
+    <string name="u7_save_title">LƯU VỊ TRÍ</string>
+    <string name="u7_save_heading">Xe bạn đang đỗ ở đâu?</string>
+    <string name="u7_save_intro">Lưu vài chi tiết để dễ tìm lại xe sau này.</string>
+    <string name="u7_save_gps_heading">Tọa độ GPS hiện tại</string>
+    <string name="u7_save_gps_optional">TÙY CHỌN · KHÔNG BẮT BUỘC</string>
+    <string name="u7_save_gps_empty">Chưa lấy GPS · Có thể lưu thủ công</string>
+    <string name="u7_save_gps_capture">LẤY GPS</string>
+    <string name="u7_save_gps_retry">THỬ LẠI GPS</string>
+    <string name="u7_save_gps_again">LẤY LẠI GPS</string>
+    <string name="u7_save_gps_wait">ĐANG LẤY GPS…</string>
+    <string name="u7_save_details_step">01</string>
+    <string name="u7_save_details_heading">Thông tin bãi đỗ</string>
+    <string name="u7_save_details_caption">Ghi lại những chi tiết dễ nhớ.</string>
+    <string name="u7_save_place">Tên bãi đỗ / địa điểm *</string>
+    <string name="u7_save_floor">Tầng</string>
+    <string name="u7_save_zone">Khu vực</string>
+    <string name="u7_save_column">Cột / ô đỗ</string>
+    <string name="u7_save_note">Ghi chú thêm</string>
+    <string name="u7_save_place_hint">VD: Bãi xe thư viện</string>
+    <string name="u7_save_floor_hint">VD: B2</string>
+    <string name="u7_save_zone_hint">VD: A</string>
+    <string name="u7_save_column_hint">VD: 12</string>
+    <string name="u7_save_note_hint">VD: Gần thang máy</string>
+    <string name="u7_save_photo_step">02</string>
+    <string name="u7_save_photo_heading">Ảnh chỗ đỗ xe</string>
+    <string name="u7_save_photo_caption">Tùy chọn · Ghi nhớ bằng hình ảnh.</string>
+    <string name="u7_save_photo_description">Ảnh chỗ đỗ xe đã chọn</string>
+    <string name="u7_save_photo_empty">Chưa có ảnh</string>
+    <string name="u7_save_photo_hint">Thêm ảnh từ thiết bị của bạn.</string>
+    <string name="u7_save_photo_pick">CHỌN ẢNH</string>
+    <string name="u7_save_photo_replace">ĐỔI ẢNH</string>
+    <string name="u7_save_photo_remove">BỎ ẢNH</string>
+    <string name="u7_save_photo_pending">Đang chuẩn bị ảnh...</string>
+    <string name="u7_save_photo_processing">ĐANG XỬ LÝ…</string>
+    <string name="u7_save_photo_privacy">Ảnh tùy chọn · Lưu riêng trên thiết bị</string>
+    <string name="u7_save_privacy">Dữ liệu chỉ lưu trên thiết bị · Không cần mạng</string>
+    <string name="u7_save_edit_title">CHỈNH SỬA VỊ TRÍ</string>
+    <string name="u7_save_edit_heading">Cập nhật chỗ đỗ xe.</string>
+    <string name="u7_save_update">CẬP NHẬT VỊ TRÍ</string>
+    <string name="u7_save_loading">ĐANG TẢI…</string>
+    <string name="u7_save_saving">ĐANG LƯU…</string>
+</resources>

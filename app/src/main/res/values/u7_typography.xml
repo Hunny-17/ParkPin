@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.ParkPin.U7.Body" parent="android:TextAppearance">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/u7_navy</item>
+    </style>
+
+    <style name="TextAppearance.ParkPin.U7.Heading" parent="TextAppearance.ParkPin.U7.Body">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="fontFamily">sans-serif-black</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="TextAppearance.ParkPin.U7.Section" parent="TextAppearance.ParkPin.U7.Heading">
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="TextAppearance.ParkPin.U7.Label" parent="TextAppearance.ParkPin.U7.Body">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TextAppearance.ParkPin.U7.Caption" parent="TextAppearance.ParkPin.U7.Body">
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="TextAppearance.ParkPin.U7.Button" parent="TextAppearance.ParkPin.U7.Body">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="fontFamily">sans-serif-black</item>
+    </style>
+
+    <style name="TextAppearance.ParkPin.U7.Timer" parent="TextAppearance.ParkPin.U7.Heading">
+        <item name="android:textSize">40sp</item>
+        <item name="android:fontFeatureSettings">\'tnum\'</item>
+    </style>
+
+    <style name="TextAppearance.ParkPin.U7.TimerUnknown" parent="TextAppearance.ParkPin.U7.Heading">
+        <item name="android:textSize">21sp</item>
+    </style>
+</resources>

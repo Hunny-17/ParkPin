@@ -1,0 +1,2 @@
+API 37, installed QA SHA ecc816f2a3ecf313f538c5c8370ec2fe63d57b402c349c35e6cf1a6d5e66ccd9
+Activation and delete completed. Both post-callback frames captured.
