@@ -236,7 +236,7 @@ def main():
     snap("05-history-photo")
     click("item_delete",scroll=True)
     snap("06-delete-confirmation")
-    click("button1")
+    click("parking_dialog_confirm")
     time.sleep(1)
     deleted=get_db_copy("deleted")
     assert not any(r[0]==id_ for r in deleted) and len(deleted)==len(before)
