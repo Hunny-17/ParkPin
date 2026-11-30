@@ -60,11 +60,16 @@ Wrapper scripts/JAR được lấy từ nguồn chính thức `gradle/gradle` ta
 - P8 được Owner duyệt với PP-VIS-01 đạt ở 320 dp tại font scale 1.0 và 1.5. Hai Snackbar được kiểm tra lại sau sửa tint. P9 đạt 7/7 ca smoke trên điện thoại API 35.
 - Owner duyệt khác biệt status bar trên API 35 và ngoại lệ runtime API 24 **NOT_RUN** trong đợt QA U7. [Nghiệm thu U7](docs/U7_ACCEPTANCE.md) · [Ảnh và bằng chứng](artifacts/u7/)
 
+## G6 Camera hệ thống
+
+- Trong màn Lưu xe hoặc chỉnh sửa, chọn **Chụp ảnh** hoặc **Chọn ảnh** để thêm ảnh tùy chọn. Xem trước, đổi hoặc bỏ ảnh trước khi lưu vị trí.
+- Camera hệ thống ghi ảnh vào tệp tạm riêng. ParkPin chuẩn hóa JPEG theo cùng quy trình với Photo Picker và giữ ảnh hiện tại nếu hủy chụp hoặc Camera gặp lỗi. [Nghiệm thu G6](docs/G6_ACCEPTANCE.md)
+
 ## Trạng thái / tài liệu
 - [Roadmap MVP 14 ngày](docs/ROADMAP.md)
 - [Checklist nghiệm thu G1](docs/G1_ACCEPTANCE.md)
 - [Nghiệm thu G2](docs/G2_ACCEPTANCE.md): clean build PASS, JVM 1/1, instrumentation 5/5, CRUD 10/10 và hồi quy 6/6 trên Emulator ngày 23/11/2026. [Bằng chứng](artifacts/g2/). G2 đã merge ngày 23/11/2026.
 - [Nghiệm thu G3](docs/G3_ACCEPTANCE.md): GPS, nâng cấp Room v1→v2, Maps Intent và hồi quy G1/G2 trên bản sao AVD Medium_Phone riêng, không xóa dữ liệu AVD gốc.
-- G6 là giai đoạn tiếp theo trên [Roadmap](docs/ROADMAP.md).
+- [Roadmap và trạng thái nghiệm thu](docs/ROADMAP.md).
 
 **QA G1 ngày 23/11/2026:** Build sạch JDK 17 PASS; Emulator API 37.2 **9/9 PASS**; Visual và Crash/Regression PASS. Đã sửa lỗi Bottom Navigation cộng lặp keyboard insets. [`artifacts/g1/`](artifacts/g1/) có ảnh thật, build log và script ADB chạy lại. CI commit nghiệm thu và trạng thái Ready for Review được cập nhật trên [PR #1](https://github.com/Hunny-17/ParkPin/pull/1) sau push; chỉ merge khi CI HEAD mới SUCCESS.
