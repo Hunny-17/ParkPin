@@ -17,7 +17,7 @@ Các mốc ngày của MVP được giữ để tham chiếu. Trạng thái nghi
 | QA phát hành G1–G4 | Ngày 13–14 | Kiểm thử hồi quy, sửa lỗi, tài liệu và APK debug đã xác minh | [Nghiệm thu phát hành](RELEASE_QA.md) đã PASS, gồm 18/18 ca trên điện thoại thật |
 | G5 | Sau MVP | Vòng đời phiên đỗ, Room V4, timer, kết thúc và chuyển phiên | [Nghiệm thu G5](G5_ACCEPTANCE.md) gồm kỹ thuật 10/10, E2E 15/15, điện thoại thật 13/13 ca bắt buộc |
 | U7 | Sau G5 | Tích hợp UI Android Native theo Design Master | [Nghiệm thu U7](U7_ACCEPTANCE.md): P8 PASS có ngoại lệ, P9 PASS 7/7 trên API 35 |
-| G6 | Sau U7 | Xác nhận phạm vi nghiệp vụ trước khi triển khai | Chưa triển khai |
+| G6 | Sau U7 | Chụp ảnh bằng Camera hệ thống, xem trước và lưu qua luồng ảnh hiện có | [Nghiệm thu G6](G6_ACCEPTANCE.md) |
 
 ## Điều kiện nghiệm thu từng giai đoạn
 
@@ -58,4 +58,4 @@ G1–G4 đã merge vào `main` qua PR #1–#4. Bản nghiệm thu phát hành G1
 
 U7 tích hợp Design System, Splash, Home, Lưu xe, Lịch sử, thanh tab và trạng thái phản hồi lên baseline G5 `8b1a8f0`. Các chuẩn thiết kế U0–U6 và G5-P1 được giữ tại [Design Master](design/README.md). [Báo cáo tổng hợp U7](U7_ACCEPTANCE.md)
 
-**G6** là mốc tiếp theo. Phạm vi sẽ được xác nhận trước khi triển khai.
+G6 bổ sung Camera hệ thống vào màn Lưu xe và chỉnh sửa, dùng cùng quy trình lưu ảnh riêng của G4. [Nghiệm thu G6](G6_ACCEPTANCE.md)

@@ -1,8 +1,10 @@
 package com.tranquochuy.parkpin.ui;
 
 import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -71,6 +73,10 @@ public class SaveParkingFragment extends Fragment {
                         R.color.u7_error_red, R.string.u7_save_gps_retry);
             });
 
+    private final ActivityResultLauncher<Uri> camera =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), taken ->
+                    new ViewModelProvider(this).get(PhotoDraftViewModel.class).finishCapture(taken));
+
     public SaveParkingFragment() { super(R.layout.screen_save_parking); }
 
     public static SaveParkingFragment forEdit(long id) {
@@ -110,10 +116,21 @@ public class SaveParkingFragment extends Fragment {
             showSaveStatus(status, "Đang lưu trên thiết bị...", R.drawable.u7_badge_loading);
         }
         view.findViewById(R.id.btn_pick_photo).setOnClickListener(v -> {
+            if (!photoDraft.current().canChange() || loadingRecord) return;
             try {photoPicker.launch(new PickVisualMediaRequest.Builder()
                     .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());}
             catch (RuntimeException e) {
                 ParkingFeedback.toast(requireContext(), R.string.u7_feedback_picker, Toast.LENGTH_LONG);
+            }
+        });
+        view.findViewById(R.id.btn_take_photo).setOnClickListener(v -> {
+            if (loadingRecord) return;
+            Uri output = photoDraft.beginCapture();
+            if (output == null) return;
+            try {
+                camera.launch(output);
+            } catch (ActivityNotFoundException | SecurityException failure) {
+                photoDraft.captureFailed();
             }
         });
         view.findViewById(R.id.btn_remove_photo).setOnClickListener(v -> photoDraft.remove());
@@ -142,8 +159,9 @@ public class SaveParkingFragment extends Fragment {
             MaterialButton pick = view.findViewById(R.id.btn_pick_photo);
             int pickLabel = draft.path == null ? R.string.u7_save_photo_pick : R.string.u7_save_photo_replace;
             pick.setText(draft.busy ? R.string.u7_save_photo_processing : pickLabel);
-            boolean canChangePhotoOrSave = !draft.busy && !draft.saving && !loadingRecord;
+            boolean canChangePhotoOrSave = draft.canChange() && !loadingRecord;
             pick.setEnabled(canChangePhotoOrSave);
+            view.findViewById(R.id.btn_take_photo).setEnabled(canChangePhotoOrSave);
             View remove = view.findViewById(R.id.btn_remove_photo);
             remove.setVisibility(draft.path == null ? View.GONE : View.VISIBLE);
             remove.setEnabled(canChangePhotoOrSave);
@@ -206,7 +224,7 @@ public class SaveParkingFragment extends Fragment {
                             updateGpsLabel(view);
                         }
                         showSaveStatus(status, "Đang sửa vị trí đã lưu trên thiết bị", R.drawable.u7_badge_empty);
-                        save.setEnabled(!photoDraft.current().busy&&!photoDraft.current().saving);
+                        save.setEnabled(photoDraft.current().canChange());
                     }
                     @Override public void onError(@NonNull Exception error) {
                         if (getView() == view) {
@@ -226,7 +244,7 @@ public class SaveParkingFragment extends Fragment {
                 return;
             }
             nameLayout.setError(null);
-            if(photoDraft.current().busy||photoDraft.current().saving||loadingRecord)return;
+            if (!photoDraft.current().canChange() || loadingRecord) return;
             photoDraft.beginSave();
             save.setEnabled(false);
             showSaveStatus(status, "Đang lưu trên thiết bị...", R.drawable.u7_badge_loading);

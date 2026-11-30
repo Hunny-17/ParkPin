@@ -78,7 +78,9 @@
     <string name="u7_save_photo_caption">Tùy chọn · Ghi nhớ bằng hình ảnh.</string>
     <string name="u7_save_photo_description">Ảnh chỗ đỗ xe đã chọn</string>
     <string name="u7_save_photo_empty">Chưa có ảnh</string>
-    <string name="u7_save_photo_hint">Thêm ảnh từ thiết bị của bạn.</string>
+    <string name="u7_save_photo_hint">Chọn ảnh có sẵn hoặc chụp ảnh mới.</string>
+    <string name="g6_camera_take">CHỤP ẢNH</string>
+    <string name="g6_camera_unavailable">Không thể mở máy ảnh. Bạn vẫn có thể chọn ảnh hoặc lưu không kèm ảnh.</string>
     <string name="u7_save_photo_pick">CHỌN ẢNH</string>
     <string name="u7_save_photo_replace">ĐỔI ẢNH</string>
     <string name="u7_save_photo_remove">BỎ ẢNH</string>

@@ -465,21 +465,30 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/u7_save_photo_pick"
-                            app:icon="@drawable/u7_ic_camera" />
+                            android:text="@string/u7_save_photo_pick" />
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_remove_photo"
-                            style="@style/Widget.ParkPin.U7.Button.Secondary"
+                            android:id="@+id/btn_take_photo"
+                            style="@style/Widget.ParkPin.U7.Save.Action"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
-                            android:singleLine="false"
-                            android:text="@string/u7_save_photo_remove"
-                            android:textColor="@color/u7_input_error_text"
-                            android:visibility="gone" />
+                            android:background="@drawable/u7_button_primary"
+                            android:text="@string/g6_camera_take"
+                            app:icon="@drawable/u7_ic_camera" />
                     </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_remove_photo"
+                        style="@style/Widget.ParkPin.U7.Button.Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:singleLine="false"
+                        android:text="@string/u7_save_photo_remove"
+                        android:textColor="@color/u7_input_error_text"
+                        android:visibility="gone" />
 
                     <TextView
                         android:layout_width="match_parent"
